@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - 10-dars: OOP Vorislik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; overflow: hidden; touch-action: pan-y; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; text-align: center; overflow-y: auto; position: relative; }
+
+        /* Branding Logo Fixed */
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .pdp-logo-icon { width: 28px; height: 14px; background: #0F172A; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+        .pdp-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
+
+        /* Code Block Styles */
+        .code-block { font-family: 'Fira Code', monospace; background-color: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 1rem; text-align: left; position: relative; width: 100%; max-width: 700px; margin: 1rem 0; font-size: 1rem; border: 1px solid #333; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 4px; z-index: 10; }
+        .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+        /* Animations */
+        .bounce-delay-1 { animation: bounce 2s infinite; animation-delay: 0.2s; }
+        .bounce-delay-2 { animation: bounce 2s infinite; animation-delay: 0.4s; }
+        .bounce-delay-3 { animation: bounce 2s infinite; animation-delay: 0.6s; }
+
+        /* Syntax Highlighting */
+        .syntax-k { color: #569cd6; font-weight: bold; } /* keyword */
+        .syntax-f { color: #dcdcaa; } /* function */
+        .syntax-s { color: #ce9178; } /* string */
+        .syntax-c { color: #6a9955; font-style: italic; } /* comment */
+        .syntax-n { color: #b5cea8; } /* number */
+        .syntax-p { color: #9cdcfe; } /* parameter / self */
+        .syntax-cls { color: #4ec9b0; } /* Class Name */
+        .syntax-dec { color: #c586c0; } /* Decorator */
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #00D1D1; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- Fixed Logo -->
+    <div class="pdp-logo-fixed">
+        <div class="pdp-logo-circle">
+            <div class="pdp-logo-icon">
+                <span class="text-[8px] text-[#00D1D1] font-bold mt-[-2px] ml-[-1px]">&gt;_</span>
+            </div>
+        </div>
+        <div class="pdp-logo-text">
+            <span class="text-pdp-dark font-black text-xl tracking-tighter">PDP</span>
+            <span class="text-pdp-cyan font-bold text-sm tracking-tight">Junior</span>
+        </div>
+    </div>
+
+    <!-- Header Controls -->
+    <header class="h-[80px] w-full flex items-center justify-end px-6 md:px-12 bg-white z-50 shrink-0 border-b border-gray-100">
+        <div class="flex gap-4 items-center">
+            <button onclick="prevSlide()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-all">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="slide-counter" class="text-sm font-bold text-gray-400 min-w-[70px] text-center">1 / 13</span>
+            <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center transition-all active:scale-90">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="slider-window" id="touchArea">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- Slide 1: Intro -->
+            <div class="slide">
+                <div class="space-y-4">
+                    <span class="px-4 py-1 bg-cyan-50 text-pdp-cyan rounded-full text-xs font-bold border border-cyan-100 uppercase tracking-widest">Dars 10</span>
+                    <h1 class="text-6xl md:text-8xl font-black text-pdp-dark leading-tight tracking-tighter">OOP</h1>
+                    <h2 class="text-3xl md:text-4xl font-bold text-pdp-cyan mt-2">Vorislik (Inheritance)</h2>
+                </div>
+                <div class="mt-12 flex gap-8 items-center justify-center">
+                    <div class="w-24 h-24 bg-blue-100 rounded-3xl flex items-center justify-center text-blue-600 text-5xl shadow-lg animate-bounce" style="animation-delay: 0s"><i class="fas fa-sitemap"></i></div>
+                    <div class="w-24 h-24 bg-purple-100 rounded-3xl flex items-center justify-center text-purple-600 text-5xl shadow-lg animate-bounce" style="animation-delay: 0.1s"><i class="fas fa-project-diagram"></i></div>
+                </div>
+            </div>
+
+            <!-- Slide 2: OOP Principles -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-4xl font-black text-pdp-dark mb-4">OOP ning 4 ta ustuni</h2>
+                <p class="text-gray-600 mb-10 max-w-3xl text-xl">OOP ning eng katta kuchi uning <b>4 ta asosiy tamoyilida</b> yashiringan:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl justify-center">
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-gray-400 flex flex-col items-center">
+                        <i class="fas fa-box text-gray-500 text-4xl mb-4"></i>
+                        <h3 class="font-bold text-gray-700 mb-2">Encapsulation</h3>
+                        <p class="text-xs text-gray-500 text-center">Ma'lumotlarni yashirish va tashqi ta'sirdan himoyalash.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-gray-400 flex flex-col items-center">
+                        <i class="fas fa-eye-slash text-gray-500 text-4xl mb-4"></i>
+                        <h3 class="font-bold text-gray-700 mb-2">Abstraction</h3>
+                        <p class="text-xs text-gray-500 text-center">Murakkablikni yashirib, faqat kerakli qismini ko'rsatish.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-gray-400 flex flex-col items-center">
+                        <i class="fas fa-shapes text-gray-500 text-4xl mb-4"></i>
+                        <h3 class="font-bold text-gray-700 mb-2">Polymorphism</h3>
+                        <p class="text-xs text-gray-500 text-center">Bir xil metodning turli classlarda o'ziga xos ishlashi.</p>
+                    </div>
+                    <!-- Highlighted Inheritance -->
+                    <div class="bg-blue-50 p-6 rounded-2xl shadow-xl border-t-4 border-pdp-cyan flex flex-col items-center transform scale-110 z-10 border border-pdp-cyan">
+                        <i class="fas fa-network-wired text-pdp-cyan text-4xl mb-4 bounce-delay-1"></i>
+                        <h3 class="font-black text-pdp-dark text-xl mb-2">Vorislik</h3>
+                        <p class="text-xs text-gray-600 font-bold mb-2 text-center">Ota classdan xususiyatlarni meros olish.</p>
+                        <span class="bg-pdp-cyan text-white text-[10px] px-2 py-1 rounded-full uppercase">Bugungi mavzu</span>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-700 mt-10">Biz ular orasidan <span class="text-pdp-cyan">Vorislik (Inheritance)</span> bilan tanishamiz!</h3>
+            </div>
+
+                <!-- Slide 3: Vorislik tushunchasi -->
+        <div class="slide bg-slate-900 text-white !py-4">
+            <h2 class="text-4xl md:text-5xl font-black text-pdp-cyan mb-4">Vorislik o'zi nima?</h2>
+
+            <div class="flex flex-col items-center justify-center gap-3 w-full max-w-4xl relative">
+                <!-- Ota klass -->
+                <div class="flex flex-col items-center relative z-10">
+                    <div class="w-20 h-20 md:w-24 md:h-24 bg-blue-500/20 rounded-full flex items-center justify-center border-2 border-blue-400 mb-2 shadow-[0_0_20px_rgba(59,130,246,0.5)]">
+                        <i class="fas fa-user text-4xl md:text-5xl text-blue-400"></i>
+                    </div>
+                    <span class="font-bold text-blue-300 text-lg font-mono mb-2">class Person</span>
+                    <div class="flex gap-2">
+                        <span class="bg-blue-600 text-white text-[10px] px-2 py-1 rounded-full animate-bounce shadow-lg border border-blue-400">name</span>
+                        <span class="bg-blue-600 text-white text-[10px] px-2 py-1 rounded-full animate-bounce shadow-lg border border-blue-400" style="animation-delay: 0.2s">age</span>
+                    </div>
+                </div>
+
+                <!-- Vorislik oqimi -->
+                <div class="flex flex-col items-center justify-center h-10 relative w-full">
+                    <div class="w-1 h-full bg-gradient-to-b from-blue-400 to-green-400 opacity-60 relative overflow-hidden rounded-full">
+                        <div class="w-full h-4 bg-white absolute top-0 animate-[ping_1.5s_infinite]"></div>
+                    </div>
+                    <span class="absolute bg-slate-800 border border-cyan-400/40 text-pdp-cyan text-[10px] font-bold px-3 py-1 rounded-full">MEROS OLADI</span>
+                </div>
+
+                <!-- Farzand klass -->
+                <div class="flex flex-col items-center relative">
+                    <div class="w-24 h-24 md:w-28 md:h-28 bg-green-500/20 rounded-full flex items-center justify-center border-4 border-green-400 mb-2 shadow-[0_0_32px_rgba(74,222,128,0.55)] relative z-10 hover:scale-105 transition-transform">
+                        <i class="fas fa-user-graduate text-5xl md:text-6xl text-green-400"></i>
+                        <div class="absolute -top-2 -right-2 bg-yellow-400 text-black text-[10px] font-bold px-2 py-1 rounded-lg transform rotate-12">New!</div>
+                    </div>
+                    <span class="font-bold text-green-300 text-lg font-mono mb-2">class Student(Person)</span>
+
+                    <div class="flex flex-wrap justify-center gap-2 mt-1 bg-white/5 p-2 rounded-xl border border-white/10 max-w-md">
+                        <span class="bg-blue-500/50 text-blue-100 text-[10px] px-2 py-1 rounded-full border border-blue-400/50"><i class="fas fa-download mr-1"></i>name</span>
+                        <span class="bg-blue-500/50 text-blue-100 text-[10px] px-2 py-1 rounded-full border border-blue-400/50"><i class="fas fa-download mr-1"></i>age</span>
+                        <span class="bg-green-500/50 text-green-100 text-[10px] px-2 py-1 rounded-full border border-green-400/50"><i class="fas fa-plus mr-1"></i>school</span>
+                        <span class="bg-green-500/50 text-green-100 text-[10px] px-2 py-1 rounded-full border border-green-400/50"><i class="fas fa-plus mr-1"></i>grade</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-base md:text-lg text-gray-300 mt-4 max-w-3xl font-medium leading-relaxed bg-white/10 px-4 py-3 rounded-2xl border border-white/20">
+                <span class="text-green-400 font-bold">Student</span> — <span class="text-blue-300 font-bold">Person</span>ning bir turi. U <code>name</code> va <code>age</code>ni meros oladi, o'ziga esa <code>school</code> va <code>grade</code> xususiyatlarini qo'shadi.
+            </p>
+        </div>
+
+        <!-- Slide 4: Vorislik Kodda -->
+        <div class="slide bg-slate-50">
+            <div class="flex items-center gap-4 mb-4">
+                <i class="fas fa-laptop-code text-4xl text-pdp-dark"></i>
+                <h2 class="text-4xl font-black text-pdp-dark">Vorislik Kodda Qanday Ishlaydi?</h2>
+            </div>
+            <p class="text-gray-500 text-lg mb-8 max-w-4xl"><code>Student</code> — <code>Person</code>ning bir turi. Shu sababli umumiy <code>name</code> va <code>age</code> xususiyatlarini qaytadan yozmay, ota klassdan meros olamiz.</p>
+
+            <div class="flex flex-col lg:flex-row gap-6 items-center justify-center w-full max-w-6xl">
+                <!-- Parent Code -->
+                <div class="code-block relative w-full lg:w-1/2 text-sm !m-0 !p-6 border-t-4 border-blue-500 shadow-xl hover:-translate-y-2 transition-transform">
+                    <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                    <div class="code-label absolute -top-3 left-6 bg-blue-500 text-white px-3 py-1 text-[10px] font-bold rounded-full tracking-wider shadow-md">OTA KLASS</div>
+                    <span class="syntax-k">class</span> <span class="syntax-cls text-blue-300">Person</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.age = age<br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">introduce</span>(<span class="syntax-p">self</span>): <span class="syntax-k">return</span> <span class="syntax-s">f"Men {self.name}, {self.age} yoshdaman"</span>
+                </div>
+
+                <!-- Flow Visual -->
+                <div class="flex flex-col items-center justify-center text-pdp-cyan py-4 lg:py-0 shrink-0">
+                    <span class="text-[10px] font-black uppercase tracking-widest bg-cyan-100 px-3 py-1 rounded-full mb-2 text-cyan-600 border border-cyan-200 shadow-sm">Voris oladi</span>
+                    <div class="relative flex items-center justify-center">
+                        <i class="fas fa-arrow-right text-4xl hidden lg:block animate-[bounce_1s_infinite] drop-shadow-md"></i>
+                        <i class="fas fa-arrow-down text-4xl block lg:hidden animate-[bounce_1s_infinite] drop-shadow-md"></i>
+                    </div>
+                </div>
+
+                <!-- Child Code -->
+                <div class="code-block relative w-full lg:w-1/2 !text-sm !m-0 !p-6 border-t-4 border-green-500 shadow-xl hover:-translate-y-2 transition-transform">
+                    <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                    <div class="code-label absolute -top-3 left-6 bg-green-500 text-white px-3 py-1 text-[10px] font-bold rounded-full tracking-wider shadow-md">FARZAND KLASS</div>
+                    <span class="syntax-k">class</span> <span class="syntax-cls">Student</span>(<span class="syntax-cls text-blue-300 underline font-bold">Person</span>):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age, school, grade):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-c"># Ota klassdagi __init__ ni chaqiramiz</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-f bg-blue-900/40 border border-blue-500/50 px-1 rounded text-blue-300 font-bold">super()</span>.<span class="syntax-f">__init__</span>(name, age)<br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-c"># Studentning o'z xususiyatlari</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.school = school<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.grade = grade
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Natija -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-4xl font-bold text-pdp-cyan mb-6">Natijani ko'ring!</h2>
+
+                <div class="code-block relative group w-full max-w-4xl !text-sm mb-6 shadow-[0_0_20px_rgba(0,209,209,0.1)]">
+                    <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                    student = <span class="syntax-cls">Student</span>(<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;name=<span class="syntax-s">"Yulduz"</span>,       <span class="syntax-c"># Persondan keladi</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;age=<span class="syntax-n">16</span>,             <span class="syntax-c"># Persondan keladi</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;school=<span class="syntax-s">"PDP Junior"</span>, <span class="syntax-c"># Studentning o'z xususiyati</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;grade=<span class="syntax-n">10</span><br>
+                    )<br><br>
+
+                    <span class="syntax-f">print</span>(student.name)<br>
+                    <span class="syntax-f">print</span>(student.school)<br>
+                    <span class="syntax-f">print</span>(student.<span class="syntax-f">introduce</span>())
+                </div>
+
+                <div class="bg-black/50 border border-gray-700 p-4 rounded-xl font-mono text-sm w-full max-w-4xl text-left border-l-4 border-green-500">
+                    <span class="text-green-400">&gt; Yulduz</span><br>
+                    <span class="text-green-400">&gt; PDP Junior</span><br>
+                    <span class="text-green-400">&gt; Men Yulduz, yoshim 16 da</span>
+                </div>
+
+                <div class="mt-8 bg-yellow-500/10 border border-yellow-500/30 p-4 rounded-xl flex items-center gap-4 max-w-4xl">
+                    <i class="fas fa-lightbulb text-4xl text-yellow-400"></i>
+                    <p class="text-left text-gray-300"><b>E'tibor bering:</b> <code>name</code>, <code>age</code> va <code>introduce()</code> <code>Student</code> klassida qayta yozilmadi. Ular <code>Person</code> klassidan <b>meros bo'lib o'tdi</b>.</p>
+                </div>
+            </div>
+
+<!-- Slide 7: Polymorphism / Overriding -->
+            <div class="slide bg-white">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fas fa-paw text-4xl text-orange-500"></i>
+                    <h2 class="text-4xl font-black text-pdp-dark">Yana bir misol (Hayvonlar)</h2>
+                </div>
+
+                <p class="text-gray-600 mb-6 max-w-4xl text-lg text-left w-full">Ba'zida Ota classdagi methodni Farzand classda <b>o'zgartirish (ustidan yozish)</b> kerak bo'ladi.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl">
+                    <div class="code-block relative group w-full !text-xs !m-0 !p-6 border-2 border-gray-200">
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Animal</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.age = age<br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(<span class="syntax-p">self</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">pass</span> <span class="syntax-c"># Bosh classda ovoz yo'q</span>
+                    </div>
+
+                    <div class="code-block relative group w-full !text-xs !m-0 !p-6 border-l-4 border-l-orange-500">
+                        <span class="syntax-c"># Voris oldik va o'zgartirdik</span><br>
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Dog</span>(<span class="syntax-cls">Animal</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(<span class="syntax-p">self</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} says Woof"</span><br><br>
+
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Cat</span>(<span class="syntax-cls">Animal</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(<span class="syntax-p">self</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} says Meow"</span>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-5xl text-left bg-gray-50 border border-gray-200 p-4 mt-6 rounded-xl font-mono text-sm shadow-inner">
+                    cat = <span class="syntax-cls">Cat</span>(name=<span class="syntax-s">"Kissa"</span>, age=<span class="syntax-n">5</span>)<br>
+                    dog = <span class="syntax-cls">Dog</span>(name=<span class="syntax-s">"Olapar"</span>, age=<span class="syntax-n">3</span>)<br><br>
+                    <span class="syntax-f">print</span>(dog.<span class="syntax-f">speak</span>()) <span class="syntax-c"># Olapar says Woof</span>
+                </div>
+            </div>
+
+            <!-- Slide 8: Mustaqil Ish 1 -->
+            <div class="slide bg-yellow-50">
+                <div class="max-w-4xl w-full bg-white p-10 rounded-3xl border-b-8 border-yellow-400 shadow-xl">
+                    <div class="flex gap-4 mb-6 border-b pb-4 items-center justify-center">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h2 class="text-4xl font-black text-pdp-dark">Mustaqil Ish 1</h2>
+                    </div>
+
+                    <div class="text-left space-y-4 text-gray-700 text-lg bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <p class="font-bold mb-4"><code>Person</code>&nbsp;klassidan voris olib <code>Doctor</code>&nbsp;va <code>Policeman</code>&nbsp;klasslarini yarating!</p>
+
+                        <div class="code-block !text-sm !w-full !max-w-full !mt-2">
+                            <span class="syntax-k">class</span> <span class="syntax-cls">Person</span>:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.age = age
+                        </div>
+
+                        <ul class="space-y-3 mt-4 text-sm">
+                            <li class="flex items-start leading-relaxed"><i class="fas fa-check-circle text-green-500 mt-1 mr-3 shrink-0"></i><span><code>Doctor</code>&nbsp;klassiga qo'shimcha <b>"shifoxona"</b> xususiyatini qo'shing.</span></li>
+                            <li class="flex items-start leading-relaxed"><i class="fas fa-check-circle text-green-500 mt-1 mr-3 shrink-0"></i><span><code>Policeman</code>&nbsp;klassiga qo'shimcha <b>"unvoni"</b> xususiyatini qo'shing.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Slide 9: @property tushunchasi -->
+            <div class="slide bg-slate-900 text-white">
+                <div class="w-24 h-24 bg-pdp-cyan rounded-2xl flex items-center justify-center text-pdp-dark text-5xl font-black mb-6 shadow-[0_0_30px_rgba(0,209,209,0.5)] transform -rotate-12">@</div>
+                <h2 class="text-5xl font-black mb-6 tracking-tight"><span class="text-pdp-cyan">@property</span> Dekoratori</h2>
+
+                <p class="text-xl text-gray-300 mb-7 max-w-4xl leading-relaxed">
+                    <code>@property</code> metod orqali hisoblanadigan yoki nazorat qilinadigan qiymatni <b class="text-white">oddiy xususiyat kabi</b> o'qish imkonini beradi.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl w-full">
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl text-left">
+                        <h3 class="text-lg font-bold text-gray-300 mb-2"><i class="fas fa-cube mr-2 text-blue-400"></i>Oddiy xususiyat</h3>
+                        <code class="text-blue-300">person.name</code>
+                        <p class="text-sm text-gray-400 mt-2">Obyektda saqlangan tayyor qiymat.</p>
+                    </div>
+                    <div class="bg-cyan-500/10 border border-cyan-400/30 p-5 rounded-2xl text-left">
+                        <h3 class="text-lg font-bold text-pdp-cyan mb-2"><i class="fas fa-calculator mr-2"></i>Hisoblanadigan xususiyat</h3>
+                        <code class="text-green-300">person.info</code>
+                        <p class="text-sm text-gray-300 mt-2">Metod ishlaydi, lekin natija xususiyat kabi qavssiz olinadi.</p>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-500/10 border border-yellow-500/30 p-5 rounded-2xl max-w-4xl text-left shadow-lg mt-6">
+                    <p class="text-gray-200"><i class="fas fa-lightbulb text-yellow-400 mr-2"></i><b>Muhim:</b> Har bir metodga <code>@property</code> qo'yilmaydi. U qiymat obyektning xususiyati sifatida o'qilishi mantiqan to'g'ri bo'lganda ishlatiladi.</p>
+                </div>
+            </div>
+
+            <!-- Slide 10: @property in action -->
+            <div class="slide bg-white">
+                <h2 class="text-4xl font-black text-pdp-dark mb-4">Hisoblanadigan xususiyat: <span class="text-pdp-cyan">info</span></h2>
+                <p class="text-gray-600 mb-7 max-w-4xl text-lg">Bir xil natijani oddiy metod va <code>@property</code> orqali qanday chaqirishni solishtiramiz.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl">
+                    <!-- Oddiy metod -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 relative">
+                        <div class="absolute -top-4 -left-4 w-10 h-10 bg-gray-500 rounded-full flex items-center justify-center text-white font-bold"><i class="fas fa-parentheses"></i>()</div>
+                        <h3 class="text-lg font-bold text-gray-600 mb-4 border-b pb-2">Oddiy metod — qavs bilan</h3>
+                        <div class="code-block !text-xs !w-full !p-4 !m-0">
+                            <span class="syntax-k">def</span> <span class="syntax-f">get_info</span>(<span class="syntax-p">self</span>):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} yoshi {self.age}"</span><br><br>
+                            person = <span class="syntax-cls">Person</span>(<span class="syntax-s">"Ali"</span>, <span class="syntax-n">20</span>)<br>
+                            <span class="syntax-f">print</span>(person.<span class="syntax-f text-yellow-400">get_info()</span>)
+                        </div>
+                    </div>
+
+                    <!-- @property bilan -->
+                    <div class="bg-cyan-50 p-6 rounded-2xl border-2 border-pdp-cyan shadow-xl relative transform md:scale-105">
+                        <div class="absolute -top-4 -right-4 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold"><i class="fas fa-check"></i></div>
+                        <h3 class="text-lg font-bold text-pdp-cyan mb-4 border-b border-cyan-200 pb-2">@property — xususiyat kabi</h3>
+                        <div class="code-block !text-xs !w-full !p-4 !m-0">
+                            <span class="syntax-dec font-bold">@property</span><br>
+                            <span class="syntax-k">def</span> <span class="syntax-f">info</span>(<span class="syntax-p">self</span>):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} yoshi {self.age}"</span><br><br>
+                            person = <span class="syntax-cls">Person</span>(<span class="syntax-s">"Ali"</span>, <span class="syntax-n">20</span>)<br>
+                            <span class="syntax-f">print</span>(person.<span class="syntax-f text-green-400">info</span>) <span class="syntax-c"># qavssiz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<!-- Slide 11: Mustaqil Ish 2 -->
+            <div class="slide bg-yellow-50">
+                <div class="max-w-4xl w-full bg-white p-10 rounded-3xl border-b-8 border-yellow-400 shadow-xl">
+                    <div class="flex gap-4 mb-6 border-b pb-4 items-center justify-center">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h2 class="text-4xl font-black text-pdp-dark">Mustaqil Ish 2</h2>
+                    </div>
+
+                    <div class="text-left space-y-4 text-gray-700 text-lg bg-gray-50 p-6 rounded-xl border border-gray-100 flex flex-col items-center">
+                        <i class="fas fa-code text-5xl text-gray-300 mb-4"></i>
+                        <p class="font-bold text-center mb-2">Boyagi mashqni davom ettiramiz!</p>
+                        <p class="text-center text-gray-600">Oldingi mashqda yaratgan <code>Person</code>, <code>Doctor</code> va <code>Policeman</code> klasslariga <code>info</code> nomli hisoblanadigan xususiyat qo'shing. Uni <b>@property</b> dekoratori bilan yarating va <code>doctor.info</code> kabi qavssiz chop eting.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: THE ULTIMATE HOMEWORK -->
+            <div class="slide bg-slate-50 !items-start !justify-start">
+                <div class="max-w-5xl w-full mx-auto p-12 pt-16 relative">
+                    <div class="flex items-center gap-4 mb-8 border-b-2 border-gray-200 pb-4">
+                        <div class="w-12 h-12 bg-pdp-dark rounded-xl flex items-center justify-center"><i class="fas fa-home text-2xl text-white"></i></div>
+                        <h2 class="text-5xl font-black text-pdp-dark tracking-tighter">Homework</h2>
+                    </div>
+
+                    <div class="bg-gray-900 rounded-xl p-6 mb-8 shadow-xl max-w-lg mx-auto border-l-4 border-pdp-cyan">
+                        <div class="code-block !text-sm !m-0 !w-full !max-w-full !border-0 !shadow-none !bg-transparent">
+                            <span class="syntax-k">class</span> <span class="syntax-cls">Person</span>:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.age = age
+                        </div>
+                    </div>
+
+                    <div class="scroll-container w-full h-auto overflow-y-auto pr-4 space-y-4 text-left">
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-blue-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                            <p class="text-gray-700">Yuqoridagi <b>Person</b> klassidan voris olib <b>Teacher</b> va <b>Student</b> klasslarini yarating.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-purple-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                            <p class="text-gray-700"><b>Teacher</b> klassiga <code>job</code> va <code>company</code> xususiyatlarini qo'shing.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-purple-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                            <p class="text-gray-700"><b>Teacher</b> klassiga <code>info</code> nomli hisoblanadigan xususiyat qo'shing va uni <span class="bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded">@property</span> bilan yarating.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-green-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">4</div>
+                            <p class="text-gray-700"><b>Student</b> klassiga <code>school</code> va <code>grade</code> xususiyatlarini qo'shing.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border-l-4 border-green-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">5</div>
+                            <p class="text-gray-700"><b>Student</b> klassiga <code>birth_year</code> nomli <span class="bg-yellow-100 text-yellow-800 font-bold px-2 py-0.5 rounded">@property</span> qo'shing. U <code>age</code> qiymatidan foydalanib taxminiy tug'ilgan yilni qaytarsin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Slide Extra Homework -->
+        <div class="slide bg-purple-50 !items-start !justify-start">
+            <div class="max-w-5xl w-full mx-auto p-12 pt-16 relative">
+                <div class="flex items-center gap-4 mb-8 border-b-2 border-purple-200 pb-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center"><i class="fas fa-star text-2xl text-white"></i></div>
+                    <h2 class="text-5xl font-black text-purple-900 tracking-tighter">Extra Homework</h2>
+                    <span class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-bold uppercase ml-4 animate-pulse">Pro</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-xl border border-purple-100 text-left relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-microchip text-purple-500 mr-2"></i> Elektronika Do'koni</h3>
+                    <p class="text-gray-600 mb-6 text-lg">Bu loyihada darsda o'tilgan <b>Vorislik</b> va <b>@property</b> dekoratorini birgalikda mustahkamlaymiz!</p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Asosiy (Ota) class: <code class="bg-gray-100 text-purple-600 px-2 rounded">Device</code></h4>
+                                <p class="text-gray-600 mt-1">Ushbu classda <code>brand</code> (brendi) va <code>price</code> (narxi) xususiyatlari bo'lsin. Hamda <code>info</code> nomli hisoblanadigan xususiyat yarating va unga <b>@property</b> qo'shing.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Farzand 1: <code class="bg-gray-100 text-purple-600 px-2 rounded">Phone</code></h4>
+                                <p class="text-gray-600 mt-1"><code>Device</code> dan voris oling. Unga qo'shimcha <code>battery</code> (batareya hajmi) xususiyatini qo'shing. O'zining <code>info</code> propertysini yozib, ota klassdagi propertyni ustidan yozing (overriding).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Farzand 2: <code class="bg-gray-100 text-purple-600 px-2 rounded">Laptop</code></h4>
+                                <p class="text-gray-600 mt-1"><code>Device</code> dan voris oling. Unga qo'shimcha <code>ram</code> (Xotira hajmi) xususiyatini qo'shing.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0"><i class="fas fa-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-lg">Natija</h4>
+                                <p class="text-gray-600 mt-1">Har bir classdan obyektlar yarating (iPhone, Macbook va hokazo) va ularning ma'lumotlarini <b>qavssiz</b> (property orqali) chop eting!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Final -->
+        <div class="slide">
+                <div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(0,209,209,0.5)] animate-pulse">
+                    <i class="fas fa-flag-checkered text-5xl text-white"></i>
+                </div>
+                <h1 class="text-6xl font-black text-pdp-dark mb-6">Mavzu shulardan iborat edi!</h1>
+                <p class="text-2xl font-bold text-pdp-cyan mb-2">Savollar bormi?</p>
+                <p class="text-xl text-gray-500 max-w-lg leading-relaxed mb-10 mt-4">
+                    Biz bugun OOP ning eng asosiy ustunlaridan biri — <b class="text-gray-800">Vorislik (Inheritance)</b> va kodni toza yozish uchun yordam beruvchi <b class="text-gray-800">@property</b> dekoratori bilan tanishdik.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="currentSlide=0; update()" class="bg-pdp-dark text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-slate-800 transition-all active:scale-95">
+                        BOSHIGA QAYTISH
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('slidesWrapper');
+        const counter = document.getElementById('slide-counter');
+        const total = document.querySelectorAll('.slide').length;
+
+        function update() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counter.innerText = `${currentSlide + 1} / ${total}`;
+        }
+
+        function nextSlide() { if(currentSlide < total - 1) { currentSlide++; update(); } }
+        function prevSlide() { if(currentSlide > 0) { currentSlide--; update(); } }
+
+        async function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const clone = codeBlock.cloneNode(true);
+
+            // Tugma va dekorativ yorliqlar Python kodiga qo'shilib ketmasin.
+            clone.querySelectorAll('button, .code-label').forEach(element => element.remove());
+
+            const codeText = clone.innerHTML
+                .replace(/<br\s*[\/]?>/gi, "\n")
+                .replace(/&nbsp;/g, " ")
+                .replace(/<[^>]*>?/gm, '')
+                .replace(/&gt;/g, '>')
+                .replace(/&lt;/g, '<')
+                .replace(/&amp;/g, '&')
+                .trim();
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(codeText);
+                } else {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = codeText;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-9999px';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    textArea.remove();
+                }
+
+                button.innerHTML = '<i class="fas fa-check"></i> Nusxalandi!';
+                button.classList.add('bg-green-500', 'border-green-600');
+
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    button.classList.remove('bg-green-500', 'border-green-600');
+                }, 2000);
+            } catch (error) {
+                console.error('Kod nusxalanmadi:', error);
+                button.innerHTML = '<i class="fas fa-times"></i> Xatolik';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if(e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        const touchArea = document.getElementById('touchArea');
+        touchArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        touchArea.addEventListener('touchend', e => {
+            let touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+
+        update();
+    </script>
+</body>
+</html>

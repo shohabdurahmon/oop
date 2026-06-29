@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - 11-dars: OOP Polimorfizm va Abstraksiya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; overflow: hidden; touch-action: pan-y; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; text-align: center; overflow-y: auto; position: relative; }
+
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .pdp-logo-icon { width: 28px; height: 14px; background: #0F172A; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+        .pdp-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
+
+        .code-block { font-family: 'Fira Code', monospace; background-color: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 1rem; text-align: left; position: relative; width: 100%; max-width: 700px; margin: 1rem 0; font-size: 1rem; border: 1px solid #333; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 4px; z-index: 10; }
+        .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .bounce-delay-1 { animation: bounce 2s infinite; animation-delay: 0.2s; }
+        .bounce-delay-2 { animation: bounce 2s infinite; animation-delay: 0.4s; }
+        .bounce-delay-3 { animation: bounce 2s infinite; animation-delay: 0.6s; }
+
+        .syntax-k { color: #569cd6; font-weight: bold; }
+        .syntax-f { color: #dcdcaa; }
+        .syntax-s { color: #ce9178; }
+        .syntax-c { color: #6a9955; font-style: italic; }
+        .syntax-n { color: #b5cea8; }
+        .syntax-p { color: #9cdcfe; }
+        .syntax-cls { color: #4ec9b0; }
+        .syntax-dec { color: #c586c0; }
+
+
+        @keyframes methodSwap {
+            0%, 28% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
+            42%, 100% { opacity: 0.28; transform: translateY(-7px) scale(0.96); filter: grayscale(1); }
+        }
+        @keyframes methodWin {
+            0%, 35% { opacity: 0.35; transform: translateY(8px) scale(0.96); }
+            52%, 100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 0 24px rgba(34,197,94,0.32); }
+        }
+        @keyframes flowRight {
+            0% { transform: translateX(-14px); opacity: 0; }
+            35% { opacity: 1; }
+            100% { transform: translateX(14px); opacity: 0; }
+        }
+        @keyframes warningPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        .method-old { animation: methodSwap 4s ease-in-out infinite; }
+        .method-new { animation: methodWin 4s ease-in-out infinite; }
+        .flow-arrow { animation: flowRight 1.25s ease-in-out infinite; }
+        .warning-pulse { animation: warningPulse 1.8s ease-in-out infinite; }
+        .float-card { animation: floatCard 2.7s ease-in-out infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #00D1D1; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <div class="pdp-logo-fixed">
+        <div class="pdp-logo-circle">
+            <div class="pdp-logo-icon">
+                <span class="text-[8px] text-[#00D1D1] font-bold mt-[-2px] ml-[-1px]">&gt;_</span>
+            </div>
+        </div>
+        <div class="pdp-logo-text">
+            <span class="text-pdp-dark font-black text-xl tracking-tighter">PDP</span>
+            <span class="text-pdp-cyan font-bold text-sm tracking-tight">Junior</span>
+        </div>
+    </div>
+
+    <header class="h-[80px] w-full flex items-center justify-end px-6 md:px-12 bg-white z-50 shrink-0 border-b border-gray-100">
+        <div class="flex gap-4 items-center">
+            <button onclick="prevSlide()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-all">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="slide-counter" class="text-sm font-bold text-gray-400 min-w-[70px] text-center">1 / 14</span>
+            <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center transition-all active:scale-90">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="slider-window" id="touchArea">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- Slide 1: Intro -->
+            <div class="slide">
+                <div class="space-y-4">
+                    <span class="px-4 py-1 bg-cyan-50 text-pdp-cyan rounded-full text-xs font-bold border border-cyan-100 uppercase tracking-widest">Dars 11</span>
+                    <h1 class="text-6xl md:text-8xl font-black text-pdp-dark leading-tight tracking-tighter">OOP</h1>
+                    <h2 class="text-3xl md:text-4xl font-bold text-pdp-cyan mt-2">Polimorfizm va Abstraksiya</h2>
+                </div>
+                <div class="mt-12 flex gap-8 items-center justify-center">
+                    <div class="w-24 h-24 bg-orange-100 rounded-3xl flex items-center justify-center text-orange-500 text-5xl shadow-lg animate-bounce"><i class="fas fa-shapes"></i></div>
+                    <div class="w-24 h-24 bg-purple-100 rounded-3xl flex items-center justify-center text-purple-600 text-5xl shadow-lg animate-bounce" style="animation-delay: 0.15s"><i class="fas fa-eye-slash"></i></div>
+                </div>
+            </div>
+
+            <!-- Slide 2: OOP Principles -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-4xl font-black text-pdp-dark mb-4">OOP ning 4 ta ustuni</h2>
+                <p class="text-gray-600 mb-10 max-w-3xl text-xl">Bugun qolgan ikki muhim tamoyil bilan tanishamiz:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl justify-center">
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-gray-300 flex flex-col items-center">
+                        <i class="fas fa-box text-gray-400 text-4xl mb-4"></i>
+                        <h3 class="font-bold text-gray-600 mb-2">Encapsulation</h3>
+                        <p class="text-xs text-gray-500 text-center">Ma'lumotlarni boshqarish va himoyalash.</p>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-2xl shadow-xl border-t-4 border-purple-500 flex flex-col items-center transform lg:scale-105 z-10 border border-purple-200">
+                        <i class="fas fa-eye-slash text-purple-600 text-4xl mb-4 bounce-delay-1"></i>
+                        <h3 class="font-black text-purple-900 text-xl mb-2">Abstraksiya</h3>
+                        <p class="text-xs text-gray-600 font-bold mb-2 text-center">Murakkablikni yashirib, kerakli qismni ko'rsatish.</p>
+                        <span class="bg-purple-600 text-white text-[10px] px-2 py-1 rounded-full uppercase">Bugungi mavzu</span>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-2xl shadow-xl border-t-4 border-orange-500 flex flex-col items-center transform lg:scale-105 z-10 border border-orange-200">
+                        <i class="fas fa-shapes text-orange-500 text-4xl mb-4 bounce-delay-2"></i>
+                        <h3 class="font-black text-orange-900 text-xl mb-2">Polimorfizm</h3>
+                        <p class="text-xs text-gray-600 font-bold mb-2 text-center">Bir xil metod — turli obyektlarda turlicha natija.</p>
+                        <span class="bg-orange-500 text-white text-[10px] px-2 py-1 rounded-full uppercase">Bugungi mavzu</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-gray-300 flex flex-col items-center">
+                        <i class="fas fa-network-wired text-gray-400 text-4xl mb-4"></i>
+                        <h3 class="font-bold text-gray-600 mb-2">Inheritance</h3>
+                        <p class="text-xs text-gray-500 text-center">Ota klassdan xususiyat va metodlarni olish.</p>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-700 mt-10">Avval <span class="text-orange-500">Polimorfizm</span>, keyin <span class="text-purple-600">Abstraksiya</span>!</h3>
+            </div>
+
+            <!-- Slide 3: Polymorphism Concept -->
+            <div class="slide bg-slate-900 text-white !py-5">
+                <h2 class="text-4xl md:text-5xl font-black text-orange-400 mb-5">Polimorfizm o'zi nima?</h2>
+                <p class="text-lg md:text-xl text-gray-300 mb-7 max-w-4xl">Polimorfizm — <b class="text-white">bir xil nomdagi metod</b> turli obyektlarda <b class="text-orange-300">turlicha ishlashi</b>.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-5xl">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-blue-500/20 border-2 border-blue-400 flex items-center justify-center mb-3"><i class="fas fa-dog text-4xl text-blue-300"></i></div>
+                        <span class="font-mono text-blue-300 font-bold">dog.speak()</span>
+                        <span class="mt-3 bg-blue-500 text-white px-4 py-2 rounded-full font-bold">Woof!</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-pink-500/20 border-2 border-pink-400 flex items-center justify-center mb-3"><i class="fas fa-cat text-4xl text-pink-300"></i></div>
+                        <span class="font-mono text-pink-300 font-bold">cat.speak()</span>
+                        <span class="mt-3 bg-pink-500 text-white px-4 py-2 rounded-full font-bold">Meow!</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center mb-3"><i class="fas fa-dove text-4xl text-green-300"></i></div>
+                        <span class="font-mono text-green-300 font-bold">bird.speak()</span>
+                        <span class="mt-3 bg-green-500 text-white px-4 py-2 rounded-full font-bold">Tweet!</span>
+                    </div>
+                </div>
+
+                <div class="mt-7 bg-orange-500/10 border border-orange-400/30 p-4 rounded-2xl max-w-4xl">
+                    <p class="text-gray-200"><i class="fas fa-lightbulb text-yellow-400 mr-2"></i>Metod nomi hammasida <code>speak()</code>, lekin har bir klass o'ziga mos javob beradi.</p>
+                </div>
+            </div>
+            <!-- Slide 4: Polymorphism Code + Result -->
+            <div class="slide bg-slate-50 !py-4">
+                <div class="flex items-center gap-4 mb-2">
+                    <i class="fas fa-laptop-code text-4xl text-orange-500"></i>
+                    <h2 class="text-3xl md:text-4xl font-black text-pdp-dark">Polimorfizm: kod va natija</h2>
+                </div>
+                <p class="text-gray-500 text-base mb-4 max-w-4xl">Metod nomi bir xil — <code>speak()</code>. Qaysi obyekt chaqirilsa, o‘sha klassdagi metod ishlaydi.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full max-w-6xl">
+                    <div class="code-block !text-[11px] !m-0 !p-4 border-t-4 border-blue-500">
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Dog</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(<span class="syntax-p">self</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name}: Woof!"</span>
+                    </div>
+                    <div class="code-block !text-[11px] !m-0 !p-4 border-t-4 border-pink-500">
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Cat</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(<span class="syntax-p">self</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name}: Meow!"</span>
+                    </div>
+                    <div class="code-block !text-[11px] !m-0 !p-4 border-t-4 border-green-500">
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Bird</span>:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(<span class="syntax-p">self</span>):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name}: Tweet!"</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full max-w-6xl mt-4">
+                    <div class="code-block !text-xs !m-0 !p-4">
+                        <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                        dog = <span class="syntax-cls">Dog</span>(<span class="syntax-s">"Olapar"</span>)<br>
+                        cat = <span class="syntax-cls">Cat</span>(<span class="syntax-s">"Momiq"</span>)<br>
+                        bird = <span class="syntax-cls">Bird</span>(<span class="syntax-s">"Chittak"</span>)<br><br>
+                        <span class="syntax-f">print</span>(dog.<span class="syntax-f">speak</span>())<br>
+                        <span class="syntax-f">print</span>(cat.<span class="syntax-f">speak</span>())<br>
+                        <span class="syntax-f">print</span>(bird.<span class="syntax-f">speak</span>())
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 p-4 rounded-2xl text-left shadow-xl flex flex-col justify-center">
+                        <p class="text-xs uppercase tracking-widest text-orange-300 font-bold mb-3">Natija</p>
+                        <div class="font-mono text-sm space-y-2">
+                            <p class="text-blue-300">&gt; Olapar: Woof!</p>
+                            <p class="text-pink-300">&gt; Momiq: Meow!</p>
+                            <p class="text-green-300">&gt; Chittak: Tweet!</p>
+                        </div>
+                        <p class="text-gray-300 text-xs mt-4"><i class="fas fa-wand-magic-sparkles text-orange-400 mr-2"></i>Uchta alohida obyekt, bir xil metod nomi va uch xil natija.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 5: Overriding vs Overloading -->
+            <div class="slide bg-slate-900 text-white !py-4">
+                <div class="flex items-center gap-4 mb-3">
+                    <i class="fas fa-code-branch text-4xl text-cyan-400"></i>
+                    <h2 class="text-3xl md:text-4xl font-black">Overriding va Overloading</h2>
+                </div>
+                <p class="text-gray-300 mb-4 max-w-5xl">Ikkalasi o‘xshash eshitiladi, lekin vazifasi va Python’dagi ishlashi boshqacha.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full max-w-6xl">
+                    <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-2xl p-5 relative overflow-hidden">
+                        <div class="absolute top-3 right-3 bg-cyan-400 text-slate-900 text-[10px] font-black px-3 py-1 rounded-full">ISHLAYDI ✓</div>
+                        <h3 class="text-xl font-black text-cyan-300 mb-2 text-left">Overriding — vorislikda</h3>
+                        <p class="text-sm text-gray-300 text-left mb-4">Farzand klass ota klassdagi metodni <b class="text-white">o‘ziga mos qayta yozadi</b>.</p>
+                        <div class="flex items-center justify-center gap-3">
+                            <div class="method-old bg-slate-800 border border-gray-600 p-3 rounded-xl font-mono text-xs text-left w-[42%]">
+                                <span class="syntax-k">class</span> <span class="syntax-cls">Animal</span>:<br>
+                                &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(self):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">"Ovoz"</span>
+                            </div>
+                            <div class="text-cyan-300"><i class="fas fa-arrow-right text-2xl flow-arrow"></i></div>
+                            <div class="method-new bg-slate-800 border border-green-500 p-3 rounded-xl font-mono text-xs text-left w-[46%]">
+                                <span class="syntax-k">class</span> <span class="syntax-cls">Dog</span>(<span class="syntax-cls">Animal</span>):<br>
+                                &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">speak</span>(self):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">"Woof"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-500/10 border border-red-400/30 rounded-2xl p-5 relative overflow-hidden">
+                        <div class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-black px-3 py-1 rounded-full warning-pulse">ODDIY KO‘RINISHDA YO‘Q</div>
+                        <h3 class="text-xl font-black text-red-300 mb-2 text-left">Overloading — bir klassda</h3>
+                        <p class="text-sm text-gray-300 text-left mb-3">Bir nomli metodni parametrlar soniga qarab bir necha marta yozish nazarda tutiladi.</p>
+                        <div class="bg-slate-800 border border-red-500/50 p-4 rounded-xl font-mono text-xs text-left relative">
+                            <div class="method-old">
+                                <span class="syntax-k">def</span> <span class="syntax-f">add</span>(self, a, b): <span class="syntax-k">return</span> a + b
+                            </div>
+                            <div class="my-2 text-center text-red-300"><i class="fas fa-arrow-down flow-arrow"></i> keyingi <code>def</code> almashtiradi</div>
+                            <div class="method-new">
+                                <span class="syntax-k">def</span> <span class="syntax-f">add</span>(self, a, b, c): <span class="syntax-k">return</span> a + b + c
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl w-full mt-4 text-left">
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4 md:col-span-2">
+                        <p class="text-sm text-gray-200"><i class="fas fa-circle-exclamation text-yellow-400 mr-2"></i><b>Nega?</b> Python klass ichida metodlarni nomi bo‘yicha saqlaydi. Ikkinchi <code>add</code> yozilganda birinchi <code>add</code> o‘rnini egallaydi. Shuning uchun <code>calc.add(2, 3)</code> chaqiruvi 3-parametr yetishmagani uchun <code>TypeError</code> beradi.</p>
+                    </div>
+                    <div class="bg-green-500/10 border border-green-400/30 rounded-xl p-4">
+                        <p class="text-sm text-green-200"><i class="fas fa-toolbox mr-2"></i><b>Pythoncha yechim:</b><br><code>def add(a, b, c=0)</code><br>yoki <code>*args</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Another Polymorphism Example -->
+            <div class="slide bg-white !py-4">
+                <div class="flex items-center gap-4 mb-3">
+                    <i class="fas fa-bell text-4xl text-orange-500"></i>
+                    <h2 class="text-3xl md:text-4xl font-black text-pdp-dark">Yana bir misol: xabarnomalar</h2>
+                </div>
+                <p class="text-gray-600 mb-4 max-w-4xl">Sayt foydalanuvchiga xabarni turli kanal orqali yuboradi. Tizim faqat <code>send()</code> metodini chaqiradi.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-6xl">
+                    <div class="float-card bg-blue-50 border-t-4 border-blue-500 rounded-2xl p-4 shadow-md">
+                        <i class="fas fa-envelope text-3xl text-blue-500 mb-2"></i>
+                        <div class="code-block !text-[11px] !m-0 !p-3">
+                            <span class="syntax-k">class</span> <span class="syntax-cls">Email</span>:<br>
+                            &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">send</span>(self, msg):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"Email: {msg}"</span>
+                        </div>
+                    </div>
+                    <div class="float-card bg-green-50 border-t-4 border-green-500 rounded-2xl p-4 shadow-md" style="animation-delay:.25s">
+                        <i class="fas fa-comment-sms text-3xl text-green-500 mb-2"></i>
+                        <div class="code-block !text-[11px] !m-0 !p-3">
+                            <span class="syntax-k">class</span> <span class="syntax-cls">SMS</span>:<br>
+                            &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">send</span>(self, msg):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"SMS: {msg}"</span>
+                        </div>
+                    </div>
+                    <div class="float-card bg-purple-50 border-t-4 border-purple-500 rounded-2xl p-4 shadow-md" style="animation-delay:.5s">
+                        <i class="fas fa-mobile-screen-button text-3xl text-purple-500 mb-2"></i>
+                        <div class="code-block !text-[11px] !m-0 !p-3">
+                            <span class="syntax-k">class</span> <span class="syntax-cls">Push</span>:<br>
+                            &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">send</span>(self, msg):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"Push: {msg}"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full max-w-6xl mt-4">
+                    <div class="code-block !text-xs !m-0 !p-4">
+                        <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                        email = <span class="syntax-cls">Email</span>()<br>
+                        sms = <span class="syntax-cls">SMS</span>()<br>
+                        push = <span class="syntax-cls">Push</span>()<br><br>
+                        <span class="syntax-f">print</span>(email.<span class="syntax-f">send</span>(<span class="syntax-s">"Dars boshlandi"</span>))<br>
+                        <span class="syntax-f">print</span>(sms.<span class="syntax-f">send</span>(<span class="syntax-s">"Dars boshlandi"</span>))<br>
+                        <span class="syntax-f">print</span>(push.<span class="syntax-f">send</span>(<span class="syntax-s">"Dars boshlandi"</span>))
+                    </div>
+                    <div class="bg-slate-900 rounded-2xl p-4 font-mono text-sm text-left flex flex-col justify-center">
+                        <span class="text-blue-300">&gt; Email: Dars boshlandi</span><br>
+                        <span class="text-green-300">&gt; SMS: Dars boshlandi</span><br>
+                        <span class="text-purple-300">&gt; Push: Dars boshlandi</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 7: Independent Work 1 -->
+            <div class="slide bg-yellow-50 !py-5">
+                <div class="max-w-5xl w-full bg-white p-8 rounded-3xl border-b-8 border-yellow-400 shadow-xl">
+                    <div class="flex gap-4 mb-5 border-b pb-4 items-center justify-center">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg"><i class="fas fa-motorcycle"></i></div>
+                        <div class="text-left"><h2 class="text-4xl font-black text-pdp-dark">Mustaqil Ish 1</h2><p class="text-gray-500">Yetkazib berish xizmati</p></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-left">
+                        <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                            <p class="font-bold text-gray-800 mb-3"><code>Delivery</code> ota klassini yarating:</p>
+                            <div class="code-block !text-xs !w-full !max-w-full !m-0 !p-4">
+                                <span class="syntax-k">class</span> <span class="syntax-cls">Delivery</span>:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">deliver</span>(<span class="syntax-p">self</span>, order):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{order} yetkazilmoqda"</span>
+                            </div>
+                            <div class="mt-4 bg-yellow-100 border border-yellow-200 rounded-xl p-3 text-sm text-yellow-900"><i class="fas fa-basket-shopping mr-2"></i>Masalan: <b>“2 ta pizza”</b> buyurtmasini turli usulda yetkazing.</div>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-xl"><b>1. CourierDelivery</b> — <code>deliver()</code> “Kuryer 2 ta pizzani olib kelyapti” qaytarsin.</div>
+                            <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded-xl"><b>2. DroneDelivery</b> — <code>deliver()</code> “Dron 2 ta pizzani uchirib kelyapti” qaytarsin.</div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-xl"><b>3. PickupDelivery</b> — <code>deliver()</code> “2 ta pizza filialdan olib ketishga tayyor” qaytarsin.</div>
+                            <div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-xl"><b>4. Obyekt va natija:</b> <code>courier</code>, <code>drone</code> va <code>pickup</code> nomli alohida obyektlar yarating. Har bir obyekt uchun <code>deliver("2 ta pizza")</code> metodini alohida chaqirib, natijani chop eting.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Slide 8: Abstraction Concept -->
+            <div class="slide bg-slate-900 text-white">
+                <div class="w-24 h-24 bg-purple-500 rounded-2xl flex items-center justify-center text-white text-5xl mb-5 shadow-[0_0_30px_rgba(168,85,247,0.45)] transform -rotate-6"><i class="fas fa-eye-slash"></i></div>
+                <h2 class="text-5xl font-black mb-5 tracking-tight"><span class="text-purple-400">Abstraction</span></h2>
+                <p class="text-xl text-gray-300 mb-7 max-w-4xl leading-relaxed">Abstraksiya — murakkab ichki jarayonlarni yashirib, foydalanuvchiga faqat <b class="text-white">kerakli boshqaruv qismini</b> ko'rsatish.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl w-full">
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl text-left">
+                        <div class="flex items-center gap-3 mb-3"><i class="fas fa-car text-4xl text-blue-400"></i><h3 class="text-xl font-bold">Hayotiy misol</h3></div>
+                        <p class="text-gray-300">Mashina haydash uchun motor ichidagi barcha jarayonlarni bilish shart emas.</p>
+                    </div>
+                    <div class="bg-purple-500/10 border border-purple-400/30 p-6 rounded-2xl text-left">
+                        <div class="flex items-center gap-3 mb-3"><i class="fas fa-gauge-high text-4xl text-purple-400"></i><h3 class="text-xl font-bold text-purple-300">Biz ko'radigan qism</h3></div>
+                        <p class="text-gray-300">Rul, pedal va tugmalar — murakkab tizimning sodda interfeysi.</p>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-500/10 border border-yellow-500/30 p-4 rounded-2xl max-w-4xl text-left shadow-lg mt-6">
+                    <p class="text-gray-200"><i class="fas fa-lightbulb text-yellow-400 mr-2"></i><b>Kodda ham shunday:</b> qanday bajarilishini yashiramiz, nima bajarilishi kerakligini belgilaymiz.</p>
+                </div>
+            </div>
+
+            <!-- Slide 9: Abstract Class -->
+            <div class="slide bg-white">
+                <h2 class="text-4xl font-black text-pdp-dark mb-4">Abstract klass va abstract metod</h2>
+                <p class="text-gray-600 mb-7 max-w-4xl text-lg">Python’da abstraksiya yaratish uchun <code>abc</code> modulidagi <code>ABC</code> va <code>@abstractmethod</code> ishlatiladi.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl">
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 relative">
+                        <div class="absolute -top-4 -left-4 w-11 h-11 bg-gray-600 rounded-full flex items-center justify-center text-white"><i class="fas fa-ban"></i></div>
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 border-b pb-2">Abstract klass</h3>
+                        <ul class="text-left text-gray-600 space-y-3 text-sm">
+                            <li><i class="fas fa-circle-dot text-purple-500 mr-2"></i>Umumiy qoida va tuzilmani belgilaydi.</li>
+                            <li><i class="fas fa-circle-dot text-purple-500 mr-2"></i>To'g'ridan-to'g'ri obyekt yaratish uchun emas.</li>
+                            <li><i class="fas fa-circle-dot text-purple-500 mr-2"></i>Farzand klasslar uchun shablon bo'ladi.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-2xl border-2 border-purple-400 shadow-xl relative transform md:scale-105">
+                        <div class="absolute -top-4 -right-4 w-11 h-11 bg-purple-600 rounded-full flex items-center justify-center text-white"><i class="fas fa-list-check"></i></div>
+                        <h3 class="text-lg font-bold text-purple-800 mb-4 border-b border-purple-200 pb-2">Abstract metod</h3>
+                        <ul class="text-left text-gray-700 space-y-3 text-sm">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Metod nomini va majburiy vazifani belgilaydi.</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Farzand klass uni albatta yozishi kerak.</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Har bir farzand uni o'ziga mos bajaradi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 10: Abstraction Code + Result -->
+            <div class="slide bg-slate-50 !py-4">
+                <div class="flex items-center gap-4 mb-2">
+                    <i class="fas fa-file-code text-4xl text-purple-600"></i>
+                    <h2 class="text-3xl md:text-4xl font-black text-pdp-dark">Abstraction: kod va natija</h2>
+                </div>
+                <p class="text-gray-500 text-base mb-4 max-w-4xl"><code>Transport</code> — shablon. Har bir haqiqiy transport <code>move()</code> metodini yozishi shart.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full max-w-6xl">
+                    <div class="code-block relative !text-[11px] !m-0 !p-4 border-t-4 border-purple-500">
+                        <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                        <span class="syntax-k">from</span> abc <span class="syntax-k">import</span> ABC, abstractmethod<br><br>
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Transport</span>(ABC):<br>
+                        &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(self, name):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br><br>
+                        &nbsp;&nbsp;<span class="syntax-dec">@abstractmethod</span><br>
+                        &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">move</span>(self):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">pass</span>
+                    </div>
+                    <div class="code-block relative !text-[11px] !m-0 !p-4 border-t-4 border-green-500">
+                        <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Car</span>(<span class="syntax-cls">Transport</span>):<br>
+                        &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">move</span>(self):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} yo‘lda yuradi"</span><br><br>
+                        <span class="syntax-k">class</span> <span class="syntax-cls">Boat</span>(<span class="syntax-cls">Transport</span>):<br>
+                        &nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">move</span>(self):<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} suvda suzadi"</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full max-w-6xl mt-4">
+                    <div class="code-block !text-xs !m-0 !p-4 border-l-4 border-cyan-500">
+                        <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+                        car = <span class="syntax-cls">Car</span>(<span class="syntax-s">"Tesla"</span>)<br>
+                        boat = <span class="syntax-cls">Boat</span>(<span class="syntax-s">"Titanic"</span>)<br><br>
+                        <span class="syntax-f">print</span>(car.<span class="syntax-f">move</span>())<br>
+                        <span class="syntax-f">print</span>(boat.<span class="syntax-f">move</span>())
+                    </div>
+                    <div class="space-y-3 text-left">
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm">
+                            <p class="text-green-300">&gt; Tesla yo‘lda yuradi</p>
+                            <p class="text-blue-300 mt-2">&gt; Titanic suvda suzadi</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-red-50 border border-red-200 rounded-xl p-3"><i class="fas fa-times-circle text-red-500 mr-1"></i><code>Transport()</code><br>yaratib bo‘lmaydi.</div>
+                            <div class="bg-green-50 border border-green-200 rounded-xl p-3"><i class="fas fa-check-circle text-green-500 mr-1"></i><code>Car</code> va <code>Boat</code><br>obyekt bo‘la oladi.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- Slide 12: Independent Work 2 -->
+            <div class="slide bg-yellow-50">
+                <div class="max-w-4xl w-full bg-white p-10 rounded-3xl border-b-8 border-yellow-400 shadow-xl">
+                    <div class="flex gap-4 mb-6 border-b pb-4 items-center justify-center">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg"><i class="fas fa-bolt"></i></div>
+                        <h2 class="text-4xl font-black text-pdp-dark">Mustaqil Ish 2</h2>
+                    </div>
+
+                    <div class="text-left space-y-4 text-gray-700 text-lg bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <p class="font-bold text-center"><code>Payment</code> nomli abstract klass yarating.</p>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span><code>Payment</code> klassida <code>pay(amount)</code> abstract metodi bo'lsin.</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span><code>CardPayment</code> klassida “Karta orqali ... so'm to'landi” qaytsin.</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span><code>CashPayment</code> klassida “Naqd ... so'm to'landi” qaytsin.</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span><code>card_payment</code> va <code>cash_payment</code> nomli alohida obyektlar yarating. Har birida <code>pay(50000)</code> metodini alohida chaqirib, natijani chop eting.</span></li>
+                        </ul>
+                        <div class="mt-4 bg-purple-50 border border-purple-200 p-4 rounded-xl text-sm">
+                            <i class="fas fa-link text-purple-500 mr-2"></i>Bu mashqda <b>abstraksiya</b> majburiy metodni belgilaydi, <b>polimorfizm</b> esa har bir to'lov turida turli natija beradi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: Homework -->
+            <div class="slide bg-slate-50 !items-start !justify-start">
+                <div class="max-w-5xl w-full mx-auto p-12 pt-16 relative">
+                    <div class="flex items-center gap-4 mb-7 border-b-2 border-gray-200 pb-4">
+                        <div class="w-12 h-12 bg-pdp-dark rounded-xl flex items-center justify-center"><i class="fas fa-home text-2xl text-white"></i></div>
+                        <h2 class="text-5xl font-black text-pdp-dark tracking-tighter">Homework</h2>
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded text-xs font-bold uppercase ml-4">Polimorfizm</span>
+                    </div>
+
+                    <div class="bg-gray-900 rounded-xl p-5 mb-6 shadow-xl max-w-xl mx-auto border-l-4 border-orange-500">
+                        <div class="code-block !text-xs !m-0 !w-full !max-w-full !border-0 !shadow-none !bg-transparent">
+                            <span class="syntax-k">class</span> <span class="syntax-cls">Employee</span>:<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">work</span>(<span class="syntax-p">self</span>):<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} ishlayapti"</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full space-y-3 text-left">
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-orange-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                            <p class="text-gray-700"><b>Employee</b> ota klassida <code>work()</code> metodi bo‘lsin. Farzand klasslar shu metodni <b>override</b> qilsin.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-blue-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                            <p class="text-gray-700"><b>Developer</b> klassini yarating. Unga <code>language</code> xususiyatini qo‘shing va <code>work()</code> metodida “Ali Python’da kod yozmoqda” kabi natija qaytaring.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-green-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                            <p class="text-gray-700"><b>Designer</b> klassini yarating. Unga <code>tool</code> xususiyatini qo‘shing va <code>work()</code> metodida “Vali Figma’da dizayn qilmoqda” kabi natija qaytaring.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-purple-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">4</div>
+                            <p class="text-gray-700"><b>Manager</b> klassini qo‘shing. Unga <code>team</code> xususiyatini bering va <code>work()</code> metodini o‘ziga mos yozing.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-l-4 border-yellow-500 shadow-sm flex gap-4 items-center">
+                            <div class="w-8 h-8 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">5</div>
+                            <p class="text-gray-700"><code>developer</code>, <code>designer</code> va <code>manager</code> obyektlarini bitta <code>employees</code> ro‘yxatiga joylang. <code>for</code> orqali har birining <code>work()</code> metodini chaqirib, polimorfizm natijasini chop eting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Extra Homework -->
+            <div class="slide bg-purple-50 !items-start !justify-start">
+                <div class="max-w-5xl w-full mx-auto p-12 pt-16 relative">
+                    <div class="flex items-center gap-4 mb-7 border-b-2 border-purple-200 pb-4">
+                        <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center"><i class="fas fa-star text-2xl text-white"></i></div>
+                        <h2 class="text-5xl font-black text-purple-900 tracking-tighter">Extra Homework</h2>
+                        <span class="bg-yellow-400 text-black px-3 py-1 rounded text-xs font-bold uppercase ml-4 animate-pulse">Polimorfizm Pro</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-xl border border-purple-100 text-left relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-gamepad text-purple-500 mr-2"></i> O‘yin Qahramonlari</h3>
+                        <p class="text-gray-600 mb-6 text-lg">Bir xil <code>attack()</code> metodi har xil qahramonlarda turlicha ishlaydigan tizim yarating.</p>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                                <div><h4 class="font-bold text-gray-800 text-lg">Ota klass: <code class="bg-gray-100 text-purple-600 px-2 rounded">GameCharacter</code></h4><p class="text-gray-600 mt-1"><code>name</code> va <code>health</code> xususiyatlari bo‘lsin. <code>attack()</code> metodi umumiy hujum matnini qaytarsin.</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                                <div><h4 class="font-bold text-gray-800 text-lg">Farzand 1: <code class="bg-gray-100 text-blue-600 px-2 rounded">Warrior</code></h4><p class="text-gray-600 mt-1"><code>weapon</code> xususiyatini qo‘shing va <code>attack()</code> metodini qilich/bolta bilan kuchli zarba qaytaradigan qilib override qiling.</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                                <div><h4 class="font-bold text-gray-800 text-lg">Farzand 2: <code class="bg-gray-100 text-pink-600 px-2 rounded">Mage</code></h4><p class="text-gray-600 mt-1"><code>magic</code> xususiyatini qo‘shing va <code>attack()</code> metodini sehrli hujum qaytaradigan qilib override qiling.</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">4</div>
+                                <div><h4 class="font-bold text-gray-800 text-lg">Farzand 3: <code class="bg-gray-100 text-green-600 px-2 rounded">Archer</code></h4><p class="text-gray-600 mt-1"><code>arrow_count</code> xususiyatini qo‘shing va <code>attack()</code> metodini kamon orqali hujum qaytaradigan qilib override qiling.</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0"><i class="fas fa-check"></i></div>
+                                <div><h4 class="font-bold text-gray-800 text-lg">Natija</h4><p class="text-gray-600 mt-1"><code>warrior</code>, <code>mage</code> va <code>archer</code> obyektlarini <code>characters</code> ro‘yxatiga joylang. <code>for</code> orqali har birining <code>attack()</code> metodini chaqirib, bir xil metoddan uch xil natija oling.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Final -->
+            <div class="slide">
+                <div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(0,209,209,0.5)] animate-pulse">
+                    <i class="fas fa-flag-checkered text-5xl text-white"></i>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-black text-pdp-dark mb-6">Mavzu shulardan iborat edi!</h1>
+                <p class="text-2xl font-bold text-pdp-cyan mb-2">Savollar bormi?</p>
+                <p class="text-xl text-gray-500 max-w-3xl leading-relaxed mb-10 mt-4">
+                    Bugun <b class="text-orange-500">Polimorfizm</b> orqali bir xil metodning turli obyektlarda turlicha ishlashini va <b class="text-purple-600">Abstraksiya</b> orqali majburiy tuzilma yaratib, murakkablikni yashirishni o'rgandik.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="currentSlide=0; update()" class="bg-pdp-dark text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-slate-800 transition-all active:scale-95">BOSHIGA QAYTISH</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('slidesWrapper');
+        const counter = document.getElementById('slide-counter');
+        const total = document.querySelectorAll('.slide').length;
+
+        function update() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counter.innerText = `${currentSlide + 1} / ${total}`;
+        }
+
+        function nextSlide() { if(currentSlide < total - 1) { currentSlide++; update(); } }
+        function prevSlide() { if(currentSlide > 0) { currentSlide--; update(); } }
+
+        async function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const clone = codeBlock.cloneNode(true);
+            clone.querySelectorAll('button, .code-label').forEach(element => element.remove());
+
+            const codeText = clone.innerHTML
+                .replace(/<br\s*[\/]?>/gi, "\n")
+                .replace(/&nbsp;/g, " ")
+                .replace(/<[^>]*>?/gm, '')
+                .replace(/&gt;/g, '>')
+                .replace(/&lt;/g, '<')
+                .replace(/&amp;/g, '&')
+                .trim();
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(codeText);
+                } else {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = codeText;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-9999px';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    textArea.remove();
+                }
+
+                button.innerHTML = '<i class="fas fa-check"></i> Nusxalandi!';
+                button.classList.add('bg-green-500', 'border-green-600');
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    button.classList.remove('bg-green-500', 'border-green-600');
+                }, 2000);
+            } catch (error) {
+                console.error('Kod nusxalanmadi:', error);
+                button.innerHTML = '<i class="fas fa-times"></i> Xatolik';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if(e.key === 'ArrowLeft') prevSlide();
+        });
+
+        let touchStartX = 0;
+        const touchArea = document.getElementById('touchArea');
+        touchArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        touchArea.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+
+        update();
+    </script>
+</body>
+</html>

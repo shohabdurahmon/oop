@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PDP Junior - 9-dars: OOP (Final)</title>
+<style id="tailwind-compiled">/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-50: oklch(97.1% 0.013 17.38);
+    --color-red-100: oklch(93.6% 0.032 17.717);
+    --color-red-300: oklch(80.8% 0.114 19.571);
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-900: oklch(39.6% 0.141 25.723);
+    --color-orange-400: oklch(75% 0.183 55.934);
+    --color-yellow-50: oklch(98.7% 0.026 102.212);
+    --color-yellow-100: oklch(97.3% 0.071 103.193);
+    --color-yellow-200: oklch(94.5% 0.129 101.54);
+    --color-yellow-400: oklch(85.2% 0.199 91.936);
+    --color-yellow-500: oklch(79.5% 0.184 86.047);
+    --color-yellow-600: oklch(68.1% 0.162 75.834);
+    --color-yellow-900: oklch(42.1% 0.095 57.708);
+    --color-green-50: oklch(98.2% 0.018 155.826);
+    --color-green-100: oklch(96.2% 0.044 156.743);
+    --color-green-300: oklch(87.1% 0.15 154.449);
+    --color-green-400: oklch(79.2% 0.209 151.711);
+    --color-green-500: oklch(72.3% 0.219 149.579);
+    --color-green-600: oklch(62.7% 0.194 149.214);
+    --color-green-900: oklch(39.3% 0.095 152.535);
+    --color-cyan-50: oklch(98.4% 0.019 200.873);
+    --color-cyan-100: oklch(95.6% 0.045 203.388);
+    --color-cyan-200: oklch(91.7% 0.08 205.041);
+    --color-cyan-300: oklch(86.5% 0.127 207.078);
+    --color-cyan-400: oklch(78.9% 0.154 211.53);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-300: oklch(80.9% 0.105 251.813);
+    --color-blue-400: oklch(70.7% 0.165 254.624);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    --color-purple-50: oklch(97.7% 0.014 308.299);
+    --color-purple-100: oklch(94.6% 0.033 307.174);
+    --color-purple-200: oklch(90.2% 0.063 306.703);
+    --color-purple-300: oklch(82.7% 0.119 306.383);
+    --color-purple-400: oklch(71.4% 0.203 305.504);
+    --color-purple-500: oklch(62.7% 0.265 303.9);
+    --color-purple-600: oklch(55.8% 0.288 302.321);
+    --color-purple-900: oklch(38.1% 0.176 304.987);
+    --color-pink-50: oklch(97.1% 0.014 343.198);
+    --color-pink-500: oklch(65.6% 0.241 354.308);
+    --color-pink-600: oklch(59.2% 0.249 0.584);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-gray-50: oklch(98.5% 0.002 247.839);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
+    --color-gray-400: oklch(70.7% 0.022 261.325);
+    --color-gray-500: oklch(55.1% 0.027 264.364);
+    --color-gray-600: oklch(44.6% 0.03 256.802);
+    --color-gray-700: oklch(37.3% 0.034 259.733);
+    --color-gray-800: oklch(27.8% 0.033 256.848);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-lg: 32rem;
+    --container-3xl: 48rem;
+    --container-4xl: 56rem;
+    --container-5xl: 64rem;
+    --container-6xl: 72rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1;
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1;
+    --text-7xl: 4.5rem;
+    --text-7xl--line-height: 1;
+    --text-8xl: 6rem;
+    --text-8xl--line-height: 1;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-black: 900;
+    --tracking-tighter: -0.05em;
+    --tracking-tight: -0.025em;
+    --tracking-widest: 0.1em;
+    --leading-tight: 1.25;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-bounce: bounce 1s infinite;
+    --blur-sm: 8px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: calc(var(--spacing) * 0);
+  }
+  .-top-10 {
+    top: calc(var(--spacing) * -10);
+  }
+  .top-0 {
+    top: calc(var(--spacing) * 0);
+  }
+  .top-2 {
+    top: calc(var(--spacing) * 2);
+  }
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+  .top-14 {
+    top: calc(var(--spacing) * 14);
+  }
+  .top-32 {
+    top: calc(var(--spacing) * 32);
+  }
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+  .right-8 {
+    right: calc(var(--spacing) * 8);
+  }
+  .-bottom-2 {
+    bottom: calc(var(--spacing) * -2);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .bottom-8 {
+    bottom: calc(var(--spacing) * 8);
+  }
+  .left-0 {
+    left: calc(var(--spacing) * 0);
+  }
+  .left-2 {
+    left: calc(var(--spacing) * 2);
+  }
+  .left-4 {
+    left: calc(var(--spacing) * 4);
+  }
+  .left-8 {
+    left: calc(var(--spacing) * 8);
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .mx-2 {
+    margin-inline: calc(var(--spacing) * 2);
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-1 {
+    margin-top: calc(var(--spacing) * 1);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-12 {
+    margin-top: calc(var(--spacing) * 12);
+  }
+  .mt-\[-2px\] {
+    margin-top: -2px;
+  }
+  .mr-1 {
+    margin-right: calc(var(--spacing) * 1);
+  }
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
+  }
+  .mr-3 {
+    margin-right: calc(var(--spacing) * 3);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
+  .mb-7 {
+    margin-bottom: calc(var(--spacing) * 7);
+  }
+  .mb-8 {
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+  .mb-10 {
+    margin-bottom: calc(var(--spacing) * 10);
+  }
+  .mb-12 {
+    margin-bottom: calc(var(--spacing) * 12);
+  }
+  .mb-16 {
+    margin-bottom: calc(var(--spacing) * 16);
+  }
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
+  .ml-4 {
+    margin-left: calc(var(--spacing) * 4);
+  }
+  .ml-\[-1px\] {
+    margin-left: -1px;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .h-1 {
+    height: calc(var(--spacing) * 1);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-24 {
+    height: calc(var(--spacing) * 24);
+  }
+  .h-32 {
+    height: calc(var(--spacing) * 32);
+  }
+  .h-64 {
+    height: calc(var(--spacing) * 64);
+  }
+  .h-72 {
+    height: calc(var(--spacing) * 72);
+  }
+  .h-96 {
+    height: calc(var(--spacing) * 96);
+  }
+  .h-\[80px\] {
+    height: 80px;
+  }
+  .h-\[500px\] {
+    height: 500px;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .h-screen {
+    height: 100vh;
+  }
+  .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
+  .w-32 {
+    width: calc(var(--spacing) * 32);
+  }
+  .w-40 {
+    width: calc(var(--spacing) * 40);
+  }
+  .w-64 {
+    width: calc(var(--spacing) * 64);
+  }
+  .w-80 {
+    width: calc(var(--spacing) * 80);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .\!max-w-3xl {
+    max-width: var(--container-3xl) !important;
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
+  .max-w-5xl {
+    max-width: var(--container-5xl);
+  }
+  .max-w-6xl {
+    max-width: var(--container-6xl);
+  }
+  .max-w-96 {
+    max-width: calc(var(--spacing) * 96);
+  }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
+  .min-w-\[70px\] {
+    min-width: 70px;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-rotate-6 {
+    rotate: calc(6deg * -1);
+  }
+  .-rotate-12 {
+    rotate: calc(12deg * -1);
+  }
+  .rotate-12 {
+    rotate: 12deg;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .animate-bounce {
+    animation: var(--animate-bounce);
+  }
+  .animate-pulse {
+    animation: var(--animate-pulse);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-rows-2 {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .\!items-start {
+    align-items: flex-start !important;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .\!justify-start {
+    justify-content: flex-start !important;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .justify-start {
+    justify-content: flex-start;
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  .gap-6 {
+    gap: calc(var(--spacing) * 6);
+  }
+  .gap-8 {
+    gap: calc(var(--spacing) * 8);
+  }
+  .space-y-2 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-3 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-4 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-r-xl {
+    border-top-right-radius: var(--radius-xl);
+    border-bottom-right-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-4 {
+    border-style: var(--tw-border-style);
+    border-width: 4px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-t-4 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 4px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-b-8 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 8px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-l-8 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 8px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-\[\#00D1D1\] {
+    border-color: #00D1D1;
+  }
+  .border-\[\#00D1D1\]\/30 {
+    border-color: color-mix(in oklab, #00D1D1 30%, transparent);
+  }
+  .border-\[\#00D1D1\]\/50 {
+    border-color: color-mix(in oklab, #00D1D1 50%, transparent);
+  }
+  .border-blue-100 {
+    border-color: var(--color-blue-100);
+  }
+  .border-blue-200 {
+    border-color: var(--color-blue-200);
+  }
+  .border-blue-300 {
+    border-color: var(--color-blue-300);
+  }
+  .border-blue-400 {
+    border-color: var(--color-blue-400);
+  }
+  .border-blue-400\/30 {
+    border-color: color-mix(in srgb, oklch(70.7% 0.165 254.624) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-400) 30%, transparent);
+    }
+  }
+  .border-blue-400\/50 {
+    border-color: color-mix(in srgb, oklch(70.7% 0.165 254.624) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-400) 50%, transparent);
+    }
+  }
+  .border-blue-500\/30 {
+    border-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-500) 30%, transparent);
+    }
+  }
+  .border-cyan-100 {
+    border-color: var(--color-cyan-100);
+  }
+  .border-cyan-200 {
+    border-color: var(--color-cyan-200);
+  }
+  .border-cyan-300\/30 {
+    border-color: color-mix(in srgb, oklch(86.5% 0.127 207.078) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-300) 30%, transparent);
+    }
+  }
+  .border-cyan-400 {
+    border-color: var(--color-cyan-400);
+  }
+  .border-gray-100 {
+    border-color: var(--color-gray-100);
+  }
+  .border-gray-200 {
+    border-color: var(--color-gray-200);
+  }
+  .border-gray-600 {
+    border-color: var(--color-gray-600);
+  }
+  .border-gray-800 {
+    border-color: var(--color-gray-800);
+  }
+  .border-green-100 {
+    border-color: var(--color-green-100);
+  }
+  .border-green-400 {
+    border-color: var(--color-green-400);
+  }
+  .border-green-500 {
+    border-color: var(--color-green-500);
+  }
+  .border-green-600 {
+    border-color: var(--color-green-600);
+  }
+  .border-green-900\/50 {
+    border-color: color-mix(in srgb, oklch(39.3% 0.095 152.535) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-green-900) 50%, transparent);
+    }
+  }
+  .border-orange-400 {
+    border-color: var(--color-orange-400);
+  }
+  .border-purple-200 {
+    border-color: var(--color-purple-200);
+  }
+  .border-purple-400 {
+    border-color: var(--color-purple-400);
+  }
+  .border-purple-500 {
+    border-color: var(--color-purple-500);
+  }
+  .border-purple-500\/30 {
+    border-color: color-mix(in srgb, oklch(62.7% 0.265 303.9) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-500) 30%, transparent);
+    }
+  }
+  .border-red-100 {
+    border-color: var(--color-red-100);
+  }
+  .border-red-400 {
+    border-color: var(--color-red-400);
+  }
+  .border-red-500 {
+    border-color: var(--color-red-500);
+  }
+  .border-red-900\/50 {
+    border-color: color-mix(in srgb, oklch(39.6% 0.141 25.723) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-red-900) 50%, transparent);
+    }
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .border-white\/20 {
+    border-color: color-mix(in srgb, #fff 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+  .border-yellow-200 {
+    border-color: var(--color-yellow-200);
+  }
+  .border-yellow-400 {
+    border-color: var(--color-yellow-400);
+  }
+  .border-yellow-500 {
+    border-color: var(--color-yellow-500);
+  }
+  .border-yellow-900\/50 {
+    border-color: color-mix(in srgb, oklch(42.1% 0.095 57.708) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-yellow-900) 50%, transparent);
+    }
+  }
+  .bg-\[\#0B1120\] {
+    background-color: #0B1120;
+  }
+  .bg-\[\#0F172A\] {
+    background-color: #0F172A;
+  }
+  .bg-\[\#00D1D1\] {
+    background-color: #00D1D1;
+  }
+  .bg-\[\#00D1D1\]\/10 {
+    background-color: color-mix(in oklab, #00D1D1 10%, transparent);
+  }
+  .bg-black\/30 {
+    background-color: color-mix(in srgb, #000 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+  }
+  .bg-blue-50 {
+    background-color: var(--color-blue-50);
+  }
+  .bg-blue-100 {
+    background-color: var(--color-blue-100);
+  }
+  .bg-blue-900\/40 {
+    background-color: color-mix(in srgb, oklch(37.9% 0.146 265.522) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-900) 40%, transparent);
+    }
+  }
+  .bg-cyan-50 {
+    background-color: var(--color-cyan-50);
+  }
+  .bg-cyan-400\/10 {
+    background-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-cyan-400) 10%, transparent);
+    }
+  }
+  .bg-gray-50 {
+    background-color: var(--color-gray-50);
+  }
+  .bg-gray-200 {
+    background-color: var(--color-gray-200);
+  }
+  .bg-gray-800 {
+    background-color: var(--color-gray-800);
+  }
+  .bg-green-50 {
+    background-color: var(--color-green-50);
+  }
+  .bg-green-500 {
+    background-color: var(--color-green-500);
+  }
+  .bg-pink-50 {
+    background-color: var(--color-pink-50);
+  }
+  .bg-purple-50 {
+    background-color: var(--color-purple-50);
+  }
+  .bg-purple-100 {
+    background-color: var(--color-purple-100);
+  }
+  .bg-purple-900\/40 {
+    background-color: color-mix(in srgb, oklch(38.1% 0.176 304.987) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-purple-900) 40%, transparent);
+    }
+  }
+  .bg-red-50 {
+    background-color: var(--color-red-50);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/5 {
+    background-color: color-mix(in srgb, #fff 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+  .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .bg-yellow-50 {
+    background-color: var(--color-yellow-50);
+  }
+  .bg-yellow-100 {
+    background-color: var(--color-yellow-100);
+  }
+  .bg-yellow-400 {
+    background-color: var(--color-yellow-400);
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-transparent {
+    --tw-gradient-from: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-\[\#00D1D1\] {
+    --tw-gradient-via: #00D1D1;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-transparent {
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .\!p-8 {
+    padding: calc(var(--spacing) * 8) !important;
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .p-8 {
+    padding: calc(var(--spacing) * 8);
+  }
+  .p-10 {
+    padding: calc(var(--spacing) * 10);
+  }
+  .p-12 {
+    padding: calc(var(--spacing) * 12);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .px-10 {
+    padding-inline: calc(var(--spacing) * 10);
+  }
+  .py-1 {
+    padding-block: calc(var(--spacing) * 1);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-8 {
+    padding-block: calc(var(--spacing) * 8);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pt-16 {
+    padding-top: calc(var(--spacing) * 16);
+  }
+  .pr-4 {
+    padding-right: calc(var(--spacing) * 4);
+  }
+  .pb-1 {
+    padding-bottom: calc(var(--spacing) * 1);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-12 {
+    padding-left: calc(var(--spacing) * 12);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .\!text-sm {
+    font-size: var(--text-sm) !important;
+    line-height: var(--tw-leading, var(--text-sm--line-height)) !important;
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-5xl {
+    font-size: var(--text-5xl);
+    line-height: var(--tw-leading, var(--text-5xl--line-height));
+  }
+  .text-6xl {
+    font-size: var(--text-6xl);
+    line-height: var(--tw-leading, var(--text-6xl--line-height));
+  }
+  .text-7xl {
+    font-size: var(--text-7xl);
+    line-height: var(--tw-leading, var(--text-7xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[8px\] {
+    font-size: 8px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-tighter {
+    --tw-tracking: var(--tracking-tighter);
+    letter-spacing: var(--tracking-tighter);
+  }
+  .tracking-widest {
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+  }
+  .text-\[\#00D1D1\] {
+    color: #00D1D1;
+  }
+  .text-black {
+    color: var(--color-black);
+  }
+  .text-blue-200 {
+    color: var(--color-blue-200);
+  }
+  .text-blue-300 {
+    color: var(--color-blue-300);
+  }
+  .text-blue-500 {
+    color: var(--color-blue-500);
+  }
+  .text-blue-600 {
+    color: var(--color-blue-600);
+  }
+  .text-cyan-100 {
+    color: var(--color-cyan-100);
+  }
+  .text-gray-300 {
+    color: var(--color-gray-300);
+  }
+  .text-gray-400 {
+    color: var(--color-gray-400);
+  }
+  .text-gray-500 {
+    color: var(--color-gray-500);
+  }
+  .text-gray-600 {
+    color: var(--color-gray-600);
+  }
+  .text-gray-700 {
+    color: var(--color-gray-700);
+  }
+  .text-gray-800 {
+    color: var(--color-gray-800);
+  }
+  .text-green-300 {
+    color: var(--color-green-300);
+  }
+  .text-green-400 {
+    color: var(--color-green-400);
+  }
+  .text-green-500 {
+    color: var(--color-green-500);
+  }
+  .text-green-600 {
+    color: var(--color-green-600);
+  }
+  .text-pink-500 {
+    color: var(--color-pink-500);
+  }
+  .text-pink-600 {
+    color: var(--color-pink-600);
+  }
+  .text-purple-300 {
+    color: var(--color-purple-300);
+  }
+  .text-purple-500 {
+    color: var(--color-purple-500);
+  }
+  .text-purple-600 {
+    color: var(--color-purple-600);
+  }
+  .text-red-300 {
+    color: var(--color-red-300);
+  }
+  .text-red-400 {
+    color: var(--color-red-400);
+  }
+  .text-red-500 {
+    color: var(--color-red-500);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .text-yellow-400 {
+    color: var(--color-yellow-400);
+  }
+  .text-yellow-500 {
+    color: var(--color-yellow-500);
+  }
+  .text-yellow-600 {
+    color: var(--color-yellow-600);
+  }
+  .text-yellow-900 {
+    color: var(--color-yellow-900);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .opacity-30 {
+    opacity: 30%;
+  }
+  .opacity-70 {
+    opacity: 70%;
+  }
+  .opacity-80 {
+    opacity: 80%;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_0_15px_\#00D1D1\] {
+    --tw-shadow: 0 0 15px var(--tw-shadow-color, #00D1D1);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_0_20px_rgba\(0\,209\,209\,0\.3\)\] {
+    --tw-shadow: 0 0 20px var(--tw-shadow-color, rgba(0,209,209,0.3));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_0_40px_rgba\(0\,209\,209\,0\.15\)\] {
+    --tw-shadow: 0 0 40px var(--tw-shadow-color, rgba(0,209,209,0.15));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-inner {
+    --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-cyan-100 {
+    --tw-shadow-color: oklch(95.6% 0.045 203.388);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-cyan-100) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .drop-shadow-\[0_0_8px_rgba\(0\,209\,209\,0\.8\)\] {
+    --tw-drop-shadow-size: drop-shadow(0 0 8px var(--tw-drop-shadow-color, rgba(0,209,209,0.8)));
+    --tw-drop-shadow: var(--tw-drop-shadow-size);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  .duration-500 {
+    --tw-duration: 500ms;
+    transition-duration: 500ms;
+  }
+  .hover\:ml-2 {
+    &:hover {
+      @media (hover: hover) {
+        margin-left: calc(var(--spacing) * 2);
+      }
+    }
+  }
+  .hover\:-translate-y-1 {
+    &:hover {
+      @media (hover: hover) {
+        --tw-translate-y: calc(var(--spacing) * -1);
+        translate: var(--tw-translate-x) var(--tw-translate-y);
+      }
+    }
+  }
+  .hover\:-translate-y-3 {
+    &:hover {
+      @media (hover: hover) {
+        --tw-translate-y: calc(var(--spacing) * -3);
+        translate: var(--tw-translate-x) var(--tw-translate-y);
+      }
+    }
+  }
+  .hover\:scale-105 {
+    &:hover {
+      @media (hover: hover) {
+        --tw-scale-x: 105%;
+        --tw-scale-y: 105%;
+        --tw-scale-z: 105%;
+        scale: var(--tw-scale-x) var(--tw-scale-y);
+      }
+    }
+  }
+  .hover\:border-purple-400 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-purple-400);
+      }
+    }
+  }
+  .hover\:border-yellow-400 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-yellow-400);
+      }
+    }
+  }
+  .hover\:bg-slate-800 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-800);
+      }
+    }
+  }
+  .hover\:shadow-lg {
+    &:hover {
+      @media (hover: hover) {
+        --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+        box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+      }
+    }
+  }
+  .active\:scale-90 {
+    &:active {
+      --tw-scale-x: 90%;
+      --tw-scale-y: 90%;
+      --tw-scale-z: 90%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  .active\:scale-95 {
+    &:active {
+      --tw-scale-x: 95%;
+      --tw-scale-y: 95%;
+      --tw-scale-z: 95%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  .md\:col-span-2 {
+    @media (width >= 48rem) {
+      grid-column: span 2 / span 2;
+    }
+  }
+  .md\:block {
+    @media (width >= 48rem) {
+      display: block;
+    }
+  }
+  .md\:hidden {
+    @media (width >= 48rem) {
+      display: none;
+    }
+  }
+  .md\:inline-block {
+    @media (width >= 48rem) {
+      display: inline-block;
+    }
+  }
+  .md\:w-80 {
+    @media (width >= 48rem) {
+      width: calc(var(--spacing) * 80);
+    }
+  }
+  .md\:grid-cols-2 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .md\:grid-cols-4 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .md\:flex-row {
+    @media (width >= 48rem) {
+      flex-direction: row;
+    }
+  }
+  .md\:p-10 {
+    @media (width >= 48rem) {
+      padding: calc(var(--spacing) * 10);
+    }
+  }
+  .md\:px-12 {
+    @media (width >= 48rem) {
+      padding-inline: calc(var(--spacing) * 12);
+    }
+  }
+  .md\:text-3xl {
+    @media (width >= 48rem) {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+  }
+  .md\:text-5xl {
+    @media (width >= 48rem) {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+  }
+  .md\:text-6xl {
+    @media (width >= 48rem) {
+      font-size: var(--text-6xl);
+      line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+  }
+  .md\:text-8xl {
+    @media (width >= 48rem) {
+      font-size: var(--text-8xl);
+      line-height: var(--tw-leading, var(--text-8xl--line-height));
+    }
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+    }
+  }
+}
+</style><style>
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #ffffff; overflow: hidden; touch-action: pan-y; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); height: calc(100dvh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; text-align: center; overflow-y: auto; position: relative; }
+
+        /* Branding Logo Fixed */
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .pdp-logo-icon { width: 28px; height: 14px; background: #0F172A; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+        .pdp-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
+
+        /* Code Block Styles */
+        .code-block { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; background-color: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 1rem; text-align: left; position: relative; width: 100%; max-width: 700px; margin: 1rem 0; font-size: 1rem; border: 1px solid #333; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow-x: auto; overflow-wrap: anywhere; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 4px; }
+        .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+        /* OOP Specific Styles & Animations */
+        .blueprint-grid {
+            background-color: #1e3a8a;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .gear-spin { animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Magic Transition Animation */
+        .magic-arrow-bar { width: 40px; border-radius: 10px; animation: swipe-right 1.5s ease-in-out infinite; }
+        @keyframes swipe-right {
+            0% { left: -40px; }
+            100% { left: 100%; }
+        }
+
+        /* Syntax Highlighting */
+        .syntax-k { color: #569cd6; font-weight: bold; } /* keyword */
+        .syntax-f { color: #dcdcaa; } /* function */
+        .syntax-s { color: #ce9178; } /* string */
+        .syntax-c { color: #6a9955; font-style: italic; } /* comment */
+        .syntax-n { color: #b5cea8; } /* number */
+        .syntax-p { color: #9cdcfe; } /* parameter / self */
+        .syntax-cls { color: #4ec9b0; } /* Class Name */
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #00D1D1; border-radius: 10px; }
+
+        .hw-bullet { display: inline-block; width: 8px; height: 8px; background-color: #0F172A; border-radius: 50%; margin-right: 12px; transform: translateY(-2px); }
+    
+
+        /* Offline icon fallback: no external icon/font dependency */
+        .fas { display: inline-block; font-style: normal; line-height: 1; }
+        .fa-chevron-left::before { content: "‹"; }
+        .fa-chevron-right::before { content: "›"; }
+        .fa-cubes::before { content: "◆"; }
+        .fa-code::before { content: "</>"; font-family: ui-monospace, monospace; font-size: .72em; font-weight: 800; }
+        .fa-car::before, .fa-car-side::before { content: "🚗"; }
+        .fa-mobile-alt::before { content: "📱"; }
+        .fa-laptop::before { content: "💻"; }
+        .fa-home::before { content: "🏠"; }
+        .fa-cog::before, .fa-cogs::before { content: "⚙"; }
+        .fa-long-arrow-alt-right::before, .fa-arrow-right::before { content: "→"; }
+        .fa-long-arrow-alt-down::before { content: "↓"; }
+        .fa-magic::before { content: "✨"; }
+        .fa-exclamation-triangle::before { content: "⚠"; }
+        .fa-copy::before { content: "⧉"; }
+        .fa-check::before, .fa-check-circle::before { content: "✓"; }
+        .fa-times::before { content: "×"; }
+        .fa-keyboard::before { content: "⌨"; }
+        .fa-user-graduate::before { content: "🎓"; }
+        .fa-eye::before { content: "◉"; }
+        .fa-running::before { content: "▶"; }
+        .fa-tag::before { content: "●"; }
+        .fa-map-marker-alt::before { content: "⌖"; }
+        .fa-birthday-cake::before { content: "🎂"; }
+        .fa-list-ul::before { content: "☷"; }
+        .fa-star::before { content: "★"; }
+        .fa-book-open::before { content: "📖"; }
+        .fa-paw::before { content: "🐾"; }
+        .fa-flag-checkered::before { content: "🏁"; }
+        .fa-lightbulb::before { content: "💡"; }
+        .fa-layer-group::before { content: "▦"; }
+        .fa-bug::before { content: "⚠"; }
+        .fa-question-circle::before { content: "?"; }
+        .fa-list::before { content: "☰"; }
+        .fa-play::before { content: "▶"; }
+        .fa-paint-brush::before { content: "✎"; }
+        .fa-balance-scale::before { content: "⚖"; }
+
+        button:focus-visible, [tabindex]:focus-visible {
+            outline: 3px solid #00D1D1;
+            outline-offset: 3px;
+        }
+        button:disabled { opacity: .38; cursor: not-allowed; box-shadow: none; }
+        .slide[aria-hidden="true"] { visibility: hidden; }
+        .slide[aria-hidden="false"] { visibility: visible; }
+        .code-block code { white-space: pre-wrap; }
+
+        @media (max-width: 640px) {
+            .slide { padding: 1.25rem; justify-content: flex-start; padding-top: 2rem; }
+            .pdp-logo-fixed { left: 12px; top: 16px; transform: scale(.85); transform-origin: left top; }
+            .code-block { padding: 1rem; font-size: .78rem; border-radius: .75rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+
+        /* Birlashtirilgan Mustaqil ish 3–4 */
+        .combined-task-shell {
+            width: min(100%, 980px);
+            background: #ffffff;
+            border-radius: 1.5rem;
+            border-bottom: 8px solid #00D1D1;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+            padding: 2rem;
+            text-align: left;
+        }
+        .combined-task-heading {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .combined-task-icon {
+            width: 4rem;
+            height: 4rem;
+            flex: 0 0 4rem;
+            display: grid;
+            place-items: center;
+            border-radius: 1rem;
+            background: #cffafe;
+            color: #0891b2;
+            font-size: 2rem;
+        }
+        .combined-task-label {
+            display: inline-block;
+            margin-bottom: .2rem;
+            color: #0891b2;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+        .combined-task-heading h2 {
+            color: #0F172A;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+        .combined-task-heading p {
+            margin-top: .35rem;
+            color: #64748b;
+            font-size: 1rem;
+        }
+        .combined-task-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .combined-task-card {
+            min-width: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: .85rem;
+            padding: 1.1rem;
+            border: 1px solid #dbeafe;
+            border-radius: 1rem;
+            background: #f8fafc;
+        }
+        .combined-task-number {
+            width: 2rem;
+            height: 2rem;
+            flex: 0 0 2rem;
+            display: grid;
+            place-items: center;
+            border-radius: 999px;
+            background: #0F172A;
+            color: #ffffff;
+            font-size: .875rem;
+            font-weight: 800;
+        }
+        .combined-task-content {
+            min-width: 0;
+            flex: 1;
+        }
+        .combined-task-content h3 {
+            margin-bottom: .35rem;
+            color: #0F172A;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            font-weight: 800;
+        }
+        .combined-task-content p {
+            color: #475569;
+            font-size: .96rem;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+        .combined-task-content code,
+        .combined-task-example code {
+            display: inline-block;
+            max-width: 100%;
+            margin: .08rem .12rem;
+            padding: .12rem .42rem;
+            border-radius: .4rem;
+            background: #e0f2fe;
+            color: #075985;
+            font-size: .9em;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+        .combined-task-code-line {
+            margin-bottom: .2rem;
+        }
+        .combined-task-example {
+            margin-top: 1rem;
+            padding: .9rem 1rem;
+            border-left: 4px solid #facc15;
+            border-radius: .75rem;
+            background: #fefce8;
+            color: #713f12;
+            font-size: .95rem;
+            line-height: 1.6;
+        }
+        .homework-task-text {
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 760px) {
+            .combined-task-shell {
+                padding: 1.15rem;
+                border-radius: 1.1rem;
+            }
+            .combined-task-heading {
+                align-items: flex-start;
+            }
+            .combined-task-icon {
+                width: 3rem;
+                height: 3rem;
+                flex-basis: 3rem;
+                font-size: 1.5rem;
+            }
+            .combined-task-grid {
+                grid-template-columns: 1fr;
+            }
+            .combined-task-card {
+                padding: .9rem;
+            }
+            .combined-task-example {
+                margin-bottom: .5rem;
+            }
+        }
+</style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+<!-- Fixed Logo -->
+<div class="pdp-logo-fixed">
+<div class="pdp-logo-circle">
+<div class="pdp-logo-icon">
+<span class="text-[8px] text-[#00D1D1] font-bold mt-[-2px] ml-[-1px]">&gt;_</span>
+</div>
+</div>
+<div class="pdp-logo-text">
+<span class="text-pdp-dark font-black text-xl tracking-tighter">PDP</span>
+<span class="text-pdp-cyan font-bold text-sm tracking-tight">Junior</span>
+</div>
+</div>
+<!-- Header Controls -->
+<header class="h-[80px] w-full flex items-center justify-end px-6 md:px-12 bg-white z-50 shrink-0 border-b border-gray-100">
+<div class="flex gap-4 items-center">
+<button aria-label="Oldingi slayd" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-all" id="prevButton" onclick="prevSlide()" title="Oldingi slayd" type="button">
+<i class="fas fa-chevron-left"></i>
+</button>
+<span aria-atomic="true" aria-live="polite" class="text-sm font-bold text-gray-400 min-w-[70px] text-center" id="slide-counter">1 / 24</span>
+<button aria-label="Keyingi slayd" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center transition-all active:scale-90" id="nextButton" onclick="nextSlide()" title="Keyingi slayd" type="button">
+<i class="fas fa-chevron-right"></i>
+</button>
+</div>
+</header>
+<main aria-label="OOP dars slaydlari" class="slider-window" id="touchArea" role="region">
+<div class="slides-wrapper" id="slidesWrapper">
+<!-- Slide 1: Intro -->
+<div aria-hidden="false" aria-label="1 / 24" aria-roledescription="slayd" class="slide" role="group" tabindex="-1">
+<div class="space-y-4">
+<span class="px-4 py-1 bg-cyan-50 text-pdp-cyan rounded-full text-xs font-bold border border-cyan-100 uppercase tracking-widest">Dars 9</span>
+<h1 class="text-6xl md:text-8xl font-black text-pdp-dark leading-tight tracking-tighter">OOP</h1>
+<h2 class="text-2xl md:text-3xl font-bold text-gray-500">(Object Oriented Programming)</h2>
+</div>
+<div class="mt-12 flex gap-8 items-center justify-center">
+<div class="w-24 h-24 bg-blue-100 rounded-3xl flex items-center justify-center text-blue-600 text-5xl shadow-lg animate-bounce" style="animation-delay: 0s"><i class="fas fa-cubes"></i></div>
+<div class="w-24 h-24 bg-purple-100 rounded-3xl flex items-center justify-center text-purple-600 text-5xl shadow-lg animate-bounce" style="animation-delay: 0.1s"><i class="fas fa-code"></i></div>
+</div>
+</div><div aria-hidden="true" aria-label="2 / 24" aria-roledescription="slayd" class="slide bg-slate-50" role="group" tabindex="-1">
+<div class="max-w-5xl w-full">
+<span class="px-4 py-1 bg-cyan-50 text-pdp-cyan rounded-full text-xs font-bold border border-cyan-100 uppercase tracking-widest">Dars maqsadi</span>
+<h2 class="text-4xl md:text-5xl font-black text-pdp-dark mt-5 mb-8">Dars oxirida nimalarni bilamiz?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+<div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-cyan-400"><b>1. Class va obyekt</b><p class="text-gray-600 mt-2">Ularning farqini sodda misolda tushuntira olamiz.</p></div>
+<div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-blue-400"><b>2. Atributlar</b><p class="text-gray-600 mt-2"><code>__init__</code> ichida obyekt atributlarini yozamiz.</p></div>
+<div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-purple-400"><b>3. self va metod</b><p class="text-gray-600 mt-2">Obyektga tegishli harakatlarni metod orqali yaratamiz.</p></div>
+<div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-green-400"><b>4. Amaliyot</b><p class="text-gray-600 mt-2">Bir nechta obyekt yaratib, ularning atribut va metodlarini ishlatamiz.</p></div>
+</div>
+</div>
+</div>
+<!-- Slide 2: Reviewing Dicts -->
+<div aria-hidden="true" aria-label="3 / 24" aria-roledescription="slayd" class="slide bg-slate-50" role="group" tabindex="-1">
+<h2 class="text-4xl font-black text-pdp-dark mb-4">Oldingi modullarda...</h2>
+<p class="text-gray-600 mb-6 max-w-3xl text-xl">Biz avval ma'lumotlarni saqlash uchun <b>dict (lug'at)</b> lardan foydalangan edik. Masalan, mashinalar:</p>
+<div class="flex gap-4 w-full max-w-5xl justify-center flex-wrap mb-6">
+<div class="bg-white p-4 rounded-xl shadow-md border-t-4 border-yellow-400 w-64 text-left">
+<i class="fas fa-car text-yellow-500 text-2xl mb-2"></i>
+<p class="font-mono text-sm mt-2">"model": "Lamborghini"<br/>"yil": 2021<br/>"narx": "200.000$"<br/>"rang": "qizil"</p>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-md border-t-4 border-red-500 w-64 text-left">
+<i class="fas fa-car text-red-500 text-2xl mb-2"></i>
+<p class="font-mono text-sm mt-2">"model": "Ferrari"<br/>"yil": 2023<br/>"narx": "400.000$"<br/>"rang": "sariq"</p>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-md border-t-4 border-gray-800 w-64 text-left">
+<i class="fas fa-car text-gray-800 text-2xl mb-2"></i>
+<p class="font-mono text-sm mt-2">"model": "Malibu"<br/>"yil": 2020<br/>"narx": "80.000$"<br/>"rang": "qora"</p>
+</div>
+</div>
+</div>
+<!-- Slide 3: The Problem -->
+<div aria-hidden="true" aria-label="4 / 24" aria-roledescription="slayd" class="slide bg-red-50" role="group" tabindex="-1">
+<h2 class="text-4xl md:text-5xl font-black text-red-500 mb-6">Xuddi shunday kodlarimiz ko'paygan sari...</h2>
+<p class="text-gray-800 mb-8 max-w-3xl text-2xl font-bold leading-relaxed">
+                    dasturlarimiz murakkab va chalkash bo'lib boradi.
+                </p>
+<div class="code-block relative group !max-w-3xl !text-sm opacity-70 mb-10">
+<span class="syntax-f">print</span>(cars[<span class="syntax-n">1</span>][<span class="syntax-s">'model'</span>])<br/>
+<span class="syntax-f">print</span>(cars[<span class="syntax-n">2</span>][<span class="syntax-s">'narx'</span>]) <span class="syntax-c"># Chalkashlik va xatolar!</span><br/>
+<span class="syntax-f">print</span>(cars[<span class="syntax-n">2</span>][<span class="syntax-s">'rang'</span>])
+                </div>
+<h3 class="text-3xl font-black text-pdp-dark mb-4">Xo'sh bu muammoni qanday yechamiz? 🤔</h3>
+<h3 class="text-5xl font-black text-pdp-cyan mt-2 animate-pulse">Albatta OOP yordamida!</h3>
+</div><div aria-hidden="true" aria-label="5 / 24" aria-roledescription="slayd" class="slide bg-white" role="group" tabindex="-1">
+<h2 class="text-4xl md:text-5xl font-black text-pdp-dark mb-4">Dict yomon emas — qachon class kerak?</h2>
+<p class="text-gray-600 text-lg mb-8 max-w-4xl">Oddiy ma’lumot uchun <code>dict</code> yetarli bo‘lishi mumkin. Bir xil tuzilish va harakatga ega ko‘p obyektlar bo‘lsa, class qulaylashadi.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full text-left">
+<div class="bg-yellow-50 border-2 border-yellow-200 rounded-3xl p-8">
+<i class="fas fa-list text-4xl text-yellow-500"></i>
+<h3 class="text-2xl font-black mt-4 mb-4">Dict qulay, agar...</h3>
+<ul class="space-y-3 text-gray-700"><li>• Ma’lumot kichik va sodda bo‘lsa</li><li>• Faqat qiymatlarni saqlash kerak bo‘lsa</li><li>• Maxsus harakatlar kam bo‘lsa</li></ul>
+</div>
+<div class="bg-cyan-50 border-2 border-cyan-200 rounded-3xl p-8">
+<i class="fas fa-cubes text-4xl text-pdp-cyan"></i>
+<h3 class="text-2xl font-black mt-4 mb-4">Class qulay, agar...</h3>
+<ul class="space-y-3 text-gray-700"><li>• Bir xil turdagi ko‘p obyekt bo‘lsa</li><li>• Atribut va harakat birga saqlansa</li><li>• Dastur kattalashib borayotgan bo‘lsa</li></ul>
+</div>
+</div>
+</div>
+<!-- Slide 4: O'zi OOP nima? -->
+<div aria-hidden="true" aria-label="6 / 24" aria-roledescription="slayd" class="slide bg-slate-900 text-white" role="group" tabindex="-1">
+<h2 class="text-5xl font-black text-yellow-400 mb-10">O'zi OOP nima?</h2>
+<div class="bg-white/10 p-12 rounded-3xl border border-white/20 shadow-2xl backdrop-blur-sm max-w-4xl transform transition duration-500 hover:scale-105">
+<h3 class="text-5xl md:text-6xl font-black text-pdp-cyan mb-8 tracking-tight">Obyektga yo'naltirilgan dasturlash</h3>
+<p class="text-3xl text-gray-300 font-medium leading-relaxed">Dasturdagi ma'lumot va unga tegishli harakatlarni <span class="text-white font-bold border-b-4 border-yellow-400 pb-1">obyektlar</span> ichida tartibli saqlash usuli.</p>
+</div>
+</div>
+<!-- Slide 5: Obyekt nima? -->
+<div aria-hidden="true" aria-label="7 / 24" aria-roledescription="slayd" class="slide bg-white" role="group" tabindex="-1">
+<h2 class="text-6xl font-black text-pdp-dark mb-6">Obyekt nima?</h2>
+<p class="text-4xl text-gray-500 mb-12 font-bold">Misol uchun:</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-6xl">
+<div class="bg-blue-50 p-10 rounded-3xl shadow-lg border-2 border-blue-100 flex flex-col items-center transform hover:-translate-y-3 transition duration-300">
+<i class="fas fa-mobile-alt text-7xl text-blue-500 mb-6"></i>
+<h3 class="text-2xl font-black text-gray-800">Telefon</h3>
+</div>
+<div class="bg-gray-50 p-10 rounded-3xl shadow-lg border-2 border-gray-200 flex flex-col items-center transform hover:-translate-y-3 transition duration-300">
+<i class="fas fa-laptop text-7xl text-gray-700 mb-6"></i>
+<h3 class="text-2xl font-black text-gray-800">Noutbuk</h3>
+</div>
+<div class="bg-red-50 p-10 rounded-3xl shadow-lg border-2 border-red-100 flex flex-col items-center transform hover:-translate-y-3 transition duration-300">
+<i class="fas fa-car-side text-7xl text-red-500 mb-6"></i>
+<h3 class="text-2xl font-black text-gray-800">Mashina</h3>
+</div>
+<div class="bg-green-50 p-10 rounded-3xl shadow-lg border-2 border-green-100 flex flex-col items-center transform hover:-translate-y-3 transition duration-300">
+<i class="fas fa-home text-7xl text-green-500 mb-6"></i>
+<h3 class="text-2xl font-black text-gray-800">Uy</h3>
+</div>
+</div>
+</div>
+<!-- Slide 6: Class va Obyekt (Maket va Haqiqiy Mashina) -->
+<div aria-hidden="true" aria-label="8 / 24" aria-roledescription="slayd" class="slide bg-slate-50" role="group" tabindex="-1">
+<h2 class="text-4xl font-black text-pdp-dark mb-4">Class bu — Shablon (Qolip)</h2>
+<p class="text-gray-600 mb-10 max-w-4xl text-lg">Classlar xuddi zavoddagi mashina maketi (chizmasi) ga o'xshaydi. Undan ko'plab haqiqiy obyektlar ishlab chiqariladi.</p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-8 w-full max-w-6xl">
+<!-- Blueprint (Maket) -->
+<div class="blueprint-grid rounded-2xl border-4 border-blue-400 p-6 relative w-80 h-96 flex flex-col items-center justify-center shadow-2xl">
+<div class="absolute top-4 left-4 bg-yellow-400 text-black px-3 py-1 font-bold rounded text-xs">CLASS (Maket)</div>
+<div class="absolute top-4 right-4 text-blue-300 font-mono font-bold">class Car:</div>
+<!-- Blueprint Car Icon -->
+<div class="relative w-40 h-24 mb-6 mt-4 border-2 border-dashed border-blue-300 rounded-lg flex items-center justify-center">
+<i class="fas fa-car text-6xl text-blue-200 opacity-80"></i>
+<div class="absolute inset-0 grid grid-cols-4 grid-rows-2">
+<div class="border border-blue-400/30"></div><div class="border border-blue-400/30"></div><div class="border border-blue-400/30"></div><div class="border border-blue-400/30"></div>
+<div class="border border-blue-400/30"></div><div class="border border-blue-400/30"></div><div class="border border-blue-400/30"></div><div class="border border-blue-400/30"></div>
+</div>
+</div>
+<div class="text-white font-mono text-left w-full pl-4 space-y-2 border-t border-blue-400/50 pt-4">
+<p><i class="fas fa-cog text-blue-300 mr-2 gear-spin"></i>model</p>
+<p><i class="fas fa-cog text-blue-300 mr-2 gear-spin"></i>year</p>
+<p><i class="fas fa-cog text-blue-300 mr-2 gear-spin"></i>price</p>
+<p><i class="fas fa-cog text-blue-300 mr-2 gear-spin"></i>color</p>
+</div>
+</div>
+<!-- Oqim -->
+<div class="flex flex-col items-center">
+<div class="bg-gray-800 text-white px-4 py-2 rounded-full font-bold mb-2">obyektlar</div>
+<i class="fas fa-long-arrow-alt-right text-5xl text-gray-400 hidden md:block"></i>
+<i class="fas fa-long-arrow-alt-down text-5xl text-gray-400 md:hidden"></i>
+</div>
+<!-- Haqiqiy Mashinalar (Obyektlar) -->
+<div class="flex flex-col gap-4 w-full relative max-w-96">
+<div class="absolute -top-10 left-0 bg-green-500 text-white font-bold px-3 py-1 rounded text-xs shadow">OBYEKTLAR (Haqiqiy)</div>
+<div class="bg-white p-4 rounded-xl shadow-lg border-l-8 border-purple-500 flex items-center gap-4 hover:ml-2 transition-all">
+<i class="fas fa-car-side text-5xl text-purple-500 w-16 text-center"></i>
+<div class="text-left">
+<h4 class="font-bold text-lg text-gray-800">BMW <span class="text-xs bg-gray-200 px-2 py-1 rounded text-gray-600 font-normal ml-2">obyekt_1</span></h4>
+<p class="text-gray-500 text-xs mt-1 font-mono">2022 | binafsha | 100.000$</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-lg border-l-8 border-red-500 flex items-center gap-4 hover:ml-2 transition-all">
+<i class="fas fa-car-side text-5xl text-red-500 w-16 text-center"></i>
+<div class="text-left">
+<h4 class="font-bold text-lg text-gray-800">Ferrari <span class="text-xs bg-gray-200 px-2 py-1 rounded text-gray-600 font-normal ml-2">obyekt_2</span></h4>
+<p class="text-gray-500 text-xs mt-1 font-mono">2024 | qizil | 300.000$</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-lg border-l-8 border-green-600 flex items-center gap-4 hover:ml-2 transition-all">
+<i class="fas fa-car-side text-5xl text-green-600 w-16 text-center"></i>
+<div class="text-left">
+<h4 class="font-bold text-lg text-gray-800">Malibu <span class="text-xs bg-gray-200 px-2 py-1 rounded text-gray-600 font-normal ml-2">obyekt_3</span></h4>
+<p class="text-gray-500 text-xs mt-1 font-mono">2020 | yashil | 30.000$</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 7: Transition to OOP (NEW) -->
+<div aria-hidden="true" aria-label="9 / 24" aria-roledescription="slayd" class="slide bg-[#0B1120] text-white" role="group" tabindex="-1">
+<h2 class="text-4xl md:text-5xl font-black text-white mb-16 text-center leading-tight">
+                    Endi chiziqli dasturlashdagi kodlarimizni <br/>
+<span class="text-[#00D1D1] relative inline-block mt-4">
+                        OOP ga o'tkazib ko'ramiz!
+                        <div class="absolute -bottom-2 left-0 w-full h-1 bg-[#00D1D1]"></div>
+</span>
+</h2>
+<div class="flex flex-col md:flex-row items-center justify-center gap-8 w-full max-w-6xl mt-4">
+<!-- Chiziqli dasturlash (Messy) -->
+<div class="bg-white/5 border border-slate-700 p-8 rounded-3xl w-full md:w-80 h-72 relative flex flex-col items-center justify-start overflow-hidden">
+<h3 class="text-xl font-bold text-gray-400 mb-6 w-full text-center border-b border-slate-700 pb-4">Chiziqli Dasturlash</h3>
+<div class="relative w-full h-full">
+<div class="absolute top-2 left-2 bg-slate-800 text-red-400 font-mono text-xs p-2 rounded transform -rotate-6 border border-red-900/50 shadow-lg">m_1 = {"m": "BMW"}</div>
+<div class="absolute top-14 right-2 bg-slate-800 text-yellow-400 font-mono text-xs p-2 rounded transform rotate-12 border border-yellow-900/50 shadow-lg">m_2 = {"m": "Audi"}</div>
+<div class="absolute bottom-8 left-8 bg-slate-800 text-green-400 font-mono text-xs p-2 rounded transform -rotate-12 border border-green-900/50 shadow-lg">def yurgiz(m): ...</div>
+<svg class="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+<path d="M20,40 Q80,10 120,60 T200,80" fill="transparent" stroke="red" stroke-dasharray="5,5" stroke-width="2"></path>
+<path d="M40,100 Q100,150 160,110 T240,130" fill="transparent" stroke="yellow" stroke-dasharray="5,5" stroke-width="2"></path>
+</svg>
+</div>
+<div class="absolute bottom-4 text-xs text-gray-500 font-bold uppercase tracking-widest"><i class="fas fa-times text-red-500 mr-1"></i> Tartibsiz &amp; Qiyin</div>
+</div>
+<!-- Transformation Animation -->
+<div class="flex flex-col items-center justify-center z-10 px-4 py-8">
+<i class="fas fa-magic text-4xl text-yellow-400 mb-4 animate-bounce"></i>
+<div class="w-24 h-3 bg-slate-800 rounded-full relative overflow-hidden shadow-inner">
+<div class="magic-arrow-bar absolute top-0 left-0 h-full bg-[#00D1D1] shadow-[0_0_15px_#00D1D1]"></div>
+</div>
+</div>
+<!-- OOP (Structured) -->
+<div class="bg-[#00D1D1]/10 border-2 border-[#00D1D1] p-8 rounded-3xl w-full md:w-80 h-72 relative flex flex-col items-center justify-start shadow-[0_0_40px_rgba(0,209,209,0.15)] transform hover:scale-105 transition-transform duration-500">
+<h3 class="text-xl font-bold text-[#00D1D1] mb-6 w-full text-center border-b border-[#00D1D1]/30 pb-4">OOP (Obyektga Yo'naltirilgan)</h3>
+<div class="flex flex-col items-center justify-center w-full h-full gap-4 relative">
+<div class="w-32 h-24 bg-[#0F172A] border border-[#00D1D1]/50 rounded-xl shadow-[0_0_20px_rgba(0,209,209,0.3)] flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00D1D1] to-transparent"></div>
+<i class="fas fa-cubes text-4xl text-[#00D1D1] mb-2 drop-shadow-[0_0_8px_rgba(0,209,209,0.8)]"></i>
+<span class="text-white font-mono text-sm font-bold">class Car:</span>
+</div>
+</div>
+<div class="absolute bottom-4 text-xs text-[#00D1D1] font-bold uppercase tracking-widest"><i class="fas fa-check text-[#00D1D1] mr-1"></i> Tartibli &amp; Qulay</div>
+</div>
+</div>
+</div>
+<!-- Slide 8: Creating a Class (Syntax) -->
+<div aria-hidden="true" aria-label="10 / 24" aria-roledescription="slayd" class="slide" role="group" tabindex="-1">
+<h2 class="text-4xl font-bold text-pdp-dark mb-6">Kodda qanday yoziladi?</h2>
+<div class="bg-yellow-100 border-l-8 border-yellow-500 p-6 rounded-r-xl mb-8 max-w-3xl flex items-center gap-6 shadow-md">
+<i class="fas fa-exclamation-triangle text-5xl text-yellow-500"></i>
+<div class="text-left text-yellow-900 text-lg"><b>Muhim uslub:</b> Python kichik harf bilan yozilgan classni ham ishlatadi. Lekin dasturchilar kelishuviga ko‘ra class nomlari <b>katta harf bilan, CapWords uslubida</b> yoziladi: <code>Car</code>, <code>StudentProfile</code>.</div>
+</div>
+<div class="code-block relative group text-2xl !p-8">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+<span class="syntax-k">class</span> <span class="syntax-cls">Car</span>:<br/>
+                        <span class="syntax-k">pass</span> <span class="syntax-c"># Hozircha bo'sh class</span>
+</div>
+</div>
+<!-- Slide 10: The __init__ metodi va self -->
+<div aria-hidden="true" aria-label="11 / 24" aria-roledescription="slayd" class="slide bg-slate-900 text-white" role="group" tabindex="-1">
+<h2 class="text-4xl font-bold text-pdp-cyan mb-6">__init__ va self nima?</h2>
+<p class="text-gray-300 mb-6 max-w-3xl text-lg"><code>Car(...)</code> orqali obyekt yaratilganda Python <code>__init__</code> metodini avtomatik chaqiradi. U yangi obyektning boshlang‘ich <b>atributlarini</b> o‘rnatadi. <b>self</b> esa aynan qaysi obyekt bilan ishlayotganimizni bildiradi.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl w-full items-center">
+<div class="code-block relative group w-full !text-sm">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+<span class="syntax-k">class</span> <span class="syntax-cls">Car</span>:<br/>
+                            <span class="syntax-c"># self - obyektning aynan O'ZI</span><br/>
+                            <span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, model, year, price, color):<br/>
+                                <span class="syntax-p">self</span>.model = model<br/>
+                                <span class="syntax-p">self</span>.year = year<br/>
+                                <span class="syntax-p">self</span>.price = price<br/>
+                                <span class="syntax-p">self</span>.color = color
+                    </div>
+<div class="bg-white/10 p-6 rounded-2xl border border-white/20 text-left">
+<h3 class="text-2xl font-bold text-yellow-400 mb-4">Soddaroq qilib aytsak:</h3>
+<p class="mb-4">Tasavvur qiling, <b>self</b> bu — "Mening" degan ma'noni beradi.</p>
+<ul class="space-y-3 font-mono text-sm bg-black/30 p-4 rounded-xl border border-gray-600">
+<li><span class="text-blue-300">self.model = model</span><br/><i class="fas fa-arrow-right text-gray-500 mx-2 mt-1"></i>"Mening modelim tashqaridan berilgan modelga teng."</li>
+<li><span class="text-blue-300">self.color = color</span><br/><i class="fas fa-arrow-right text-gray-500 mx-2 mt-1"></i>"Mening rangim tashqaridan berilgan rangga teng."</li>
+</ul>
+<div class="mt-4 bg-cyan-400/10 border border-cyan-300/30 p-4 rounded-xl text-sm text-cyan-100">
+<b>Eslatma:</b> <code>self</code> Python kalit so‘zi emas, lekin hamma foydalanadigan standart nom. Oddiy obyekt metodining birinchi parametri odatda <code>self</code> bo‘ladi.
+    </div></div>
+</div>
+</div>
+<!-- Slide 11: Instantiation -->
+<div aria-hidden="true" aria-label="12 / 24" aria-roledescription="slayd" class="slide bg-slate-50" role="group" tabindex="-1">
+<h2 class="text-4xl font-bold mb-6 text-pdp-dark">Endi Obyektlarni Yaratamiz!</h2>
+<p class="text-gray-600 mb-6 text-xl max-w-4xl">Class chizmasi tayyor bo'lgach, bitta kod bilan istalgancha haqiqiy obyekt (mashina) yarata olamiz. Va endi ma'lumot olish juda oson!</p>
+<div class="code-block relative group w-full max-w-4xl !text-sm">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+<span class="syntax-c"># Class orqali uchta mustaqil obyekt yaratamiz</span><br/>
+bmw = <span class="syntax-cls">Car</span>(model=<span class="syntax-s">"BMW"</span>, year=<span class="syntax-n">2022</span>, price=<span class="syntax-n">100_000</span>, color=<span class="syntax-s">"qora"</span>)<br/>
+ferrari = <span class="syntax-cls">Car</span>(model=<span class="syntax-s">"Ferrari"</span>, year=<span class="syntax-n">2024</span>, price=<span class="syntax-n">300_000</span>, color=<span class="syntax-s">"qizil"</span>)<br/>
+matiz = <span class="syntax-cls">Car</span>(model=<span class="syntax-s">"Matiz"</span>, year=<span class="syntax-n">2002</span>, price=<span class="syntax-n">4_000</span>, color=<span class="syntax-s">"oq"</span>)<br/><br/>
+<span class="syntax-c"># Atributlarni nuqta orqali olamiz</span><br/>
+<span class="syntax-f">print</span>(bmw.model) <span class="syntax-c"># BMW</span><br/>
+<span class="syntax-f">print</span>(ferrari.price) <span class="syntax-c"># 300000</span><br/>
+<span class="syntax-f">print</span>(<span class="syntax-s">f"${ferrari.price:,}"</span>) <span class="syntax-c"># $300,000</span><br/>
+<span class="syntax-f">print</span>(matiz.year) <span class="syntax-c"># 2002</span>
+</div>
+</div><div aria-hidden="true" aria-label="13 / 24" aria-roledescription="slayd" class="slide bg-cyan-50" role="group" tabindex="-1">
+<h2 class="text-4xl font-black text-pdp-dark mb-5">Har bir obyekt mustaqil</h2>
+<p class="text-gray-600 text-lg max-w-4xl mb-6">Bir obyektning atributini o‘zgartirish boshqa obyektga ta’sir qilmaydi.</p>
+<div class="code-block relative group w-full max-w-4xl !text-sm">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+    bmw = <span class="syntax-cls">Car</span>(<span class="syntax-s">"BMW"</span>, <span class="syntax-n">2022</span>, <span class="syntax-n">100_000</span>, <span class="syntax-s">"qora"</span>)<br/>
+    ferrari = <span class="syntax-cls">Car</span>(<span class="syntax-s">"Ferrari"</span>, <span class="syntax-n">2024</span>, <span class="syntax-n">300_000</span>, <span class="syntax-s">"qizil"</span>)<br/><br/>
+    bmw.color = <span class="syntax-s">"oq"</span><br/><br/>
+<span class="syntax-f">print</span>(bmw.color) <span class="syntax-c"># oq</span><br/>
+<span class="syntax-f">print</span>(ferrari.color) <span class="syntax-c"># qizil</span>
+</div>
+<div class="bg-white p-5 rounded-2xl shadow-md border-l-8 border-pdp-cyan max-w-4xl w-full text-left"><b>Xulosa:</b> <code>bmw</code> va <code>ferrari</code> bitta classdan yaratilgan, ammo ular ikki xil mustaqil obyekt.</div>
+</div>
+<!-- Slide 12: Practice 1 & 2 -->
+<div aria-hidden="true" aria-label="14 / 24" aria-roledescription="slayd" class="slide bg-yellow-50" role="group" tabindex="-1">
+<div class="max-w-5xl w-full bg-white p-10 rounded-3xl border-b-8 border-yellow-400 shadow-xl">
+<div class="flex gap-4 mb-6 border-b pb-4 items-center justify-center">
+<div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg">
+<i class="fas fa-keyboard"></i>
+</div>
+<h2 class="text-4xl font-black text-pdp-dark">Amaliyot Vaqti</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Task 1 -->
+<div class="text-left space-y-4 bg-gray-50 p-6 rounded-xl border border-gray-100 shadow-sm hover:border-yellow-400 transition">
+<h3 class="font-bold text-xl text-pdp-cyan border-b pb-2"><i class="fas fa-user-graduate mr-2"></i> Mustaqil ish 1</h3>
+<ul class="space-y-3 text-gray-700">
+<li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> <code>Student</code> degan class yarating.</li>
+<li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> <code>name</code>, <code>age</code> va <code>address</code> degan xususiyatlari (`__init__` ichida) bo'lsin.</li>
+<li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Classdan foydalanib o'rtoqlaringiz ma'lumotlari bilan kamida 3 ta obyekt yarating.</li>
+</ul>
+</div>
+<!-- Task 2 -->
+<div class="text-left space-y-4 bg-gray-50 p-6 rounded-xl border border-gray-100 shadow-sm hover:border-purple-400 transition">
+<h3 class="font-bold text-xl text-purple-500 border-b pb-2"><i class="fas fa-eye mr-2"></i> Mustaqil ish 2</h3>
+<ul class="space-y-3 text-gray-700">
+<li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Atrofingizdan o'zingiz xohlagan biror buyumni tanlang (Telefon, Kitob, Uy).</li>
+<li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Shunga mos ixtiyoriy class yarating.</li>
+<li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Classga xususiyatlar bering va kodda 3 xil obyekt yarating.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 13: Metodlarga kirish -->
+<div aria-hidden="true" aria-label="15 / 24" aria-roledescription="slayd" class="slide bg-slate-900 text-white" role="group" tabindex="-1">
+<div class="max-w-4xl text-center">
+<i class="fas fa-cogs text-6xl text-pdp-cyan mb-6 gear-spin"></i>
+<h2 class="text-5xl font-black mb-8">Classga metod qo'shish</h2>
+<p class="text-2xl text-gray-300 mb-8 leading-relaxed">
+                        Biz bilgan oddiy <b>funksiyalar</b> (<code>def</code>) agar class ichida yozilsa, ular <span class="text-yellow-400 font-bold border-b-2 border-yellow-400">METHODLAR</span> (Metodlar) deb ataladi!
+                    </p>
+<div class="grid grid-cols-2 gap-6 text-left">
+<div class="bg-blue-900/40 p-6 rounded-2xl border border-blue-500/30">
+<h3 class="text-xl font-bold text-blue-300 mb-2"><i class="fas fa-tag mr-2"></i> Atribut</h3>
+<p class="text-gray-400 text-sm mb-2">Obyekt nimaga ega ekanligini bildiradi (Ot).</p>
+<code class="text-green-400">mashina.rang = "qizil"</code>
+</div>
+<div class="bg-purple-900/40 p-6 rounded-2xl border border-purple-500/30">
+<h3 class="text-xl font-bold text-purple-300 mb-2"><i class="fas fa-running mr-2"></i> Metod</h3>
+<p class="text-gray-400 text-sm mb-2">Obyekt nima qila olishini bildiradi (Fe'l/Harakat).</p>
+<code class="text-green-400">mashina.yurish()</code>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 14: Metod misoli -->
+<div aria-hidden="true" aria-label="16 / 24" aria-roledescription="slayd" class="slide" role="group" tabindex="-1">
+<h2 class="text-4xl font-bold text-pdp-dark mb-6">Metod qanday yoziladi?</h2>
+<div class="code-block relative group w-full max-w-4xl !text-sm">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+<span class="syntax-k">class</span> <span class="syntax-cls">Student</span>:<br/>
+                        <span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age, address):<br/>
+                            <span class="syntax-p">self</span>.name = name<br/>
+                            <span class="syntax-p">self</span>.age = age<br/>
+                            <span class="syntax-p">self</span>.address = address<br/><br/>
+
+                        <span class="syntax-c"># Class ichidagi bu funksiya — oddiy obyekt metodi. Uning birinchi parametri odatda self bo‘ladi.</span><br/>
+                        <span class="syntax-k">def</span> <span class="syntax-f">get_data</span>(<span class="syntax-p">self</span>):<br/>
+                            <span class="syntax-k">return</span> <span class="syntax-s">f"{<span class="syntax-p">self</span>.name}ning yoshi {<span class="syntax-p">self</span>.age} da. Manzili: {<span class="syntax-p">self</span>.address}"</span><br/><br/>
+<span class="syntax-c"># Obyekt yaratamiz</span><br/>
+                    abdulla = <span class="syntax-cls">Student</span>(name=<span class="syntax-s">"Abdulla"</span>, age=<span class="syntax-n">15</span>, address=<span class="syntax-s">"Buxoro"</span>)<br/><br/>
+<span class="syntax-c"># Va metodni ishga tushiramiz (oxirida qavs bo'lishi shart)</span><br/>
+<span class="syntax-f">print</span>(abdulla.<span class="syntax-f">get_data</span>())
+                </div>
+<div class="bg-gray-800 text-green-400 p-4 rounded-xl font-mono text-sm mt-4 w-full max-w-4xl text-left border-l-4 border-green-500 shadow-lg">
+                    &gt; Terminal: <br/>
+                    &gt; Abdullaning yoshi 15 da. Manzili: Buxoro
+                </div>
+</div><div aria-hidden="true" aria-label="17 / 24" aria-roledescription="slayd" class="slide bg-slate-900 text-white" role="group" tabindex="-1">
+<h2 class="text-4xl font-black text-yellow-400 mb-5">Metod obyekt holatini o‘zgartira oladi</h2>
+<p class="text-gray-300 text-lg max-w-4xl mb-5">Metod faqat ma’lumot qaytarmaydi. U atribut qiymatini ham yangilashi mumkin.</p>
+<div class="code-block relative group w-full max-w-4xl !text-sm">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+<span class="syntax-k">class</span> <span class="syntax-cls">Car</span>:<br/>
+        <span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, model, color):<br/>
+            <span class="syntax-p">self</span>.model = model<br/>
+            <span class="syntax-p">self</span>.color = color<br/>
+            <span class="syntax-p">self</span>.is_started = <span class="syntax-k">False</span><br/><br/>
+        <span class="syntax-k">def</span> <span class="syntax-f">start</span>(<span class="syntax-p">self</span>):<br/>
+            <span class="syntax-p">self</span>.is_started = <span class="syntax-k">True</span><br/>
+            <span class="syntax-k">return</span> <span class="syntax-s">f"{self.model} ishga tushdi"</span><br/><br/>
+        <span class="syntax-k">def</span> <span class="syntax-f">paint</span>(<span class="syntax-p">self</span>, new_color):<br/>
+            <span class="syntax-p">self</span>.color = new_color
+  </div>
+</div>
+<!-- Slide 15: Mustaqil ish 3 -->
+<div aria-hidden="true" aria-label="18 / 24" aria-roledescription="slayd" class="slide bg-blue-50" role="group" tabindex="-1">
+<div class="combined-task-shell">
+<div class="combined-task-heading">
+<i aria-hidden="true" class="fas fa-map-marker-alt combined-task-icon"></i>
+<div>
+<span class="combined-task-label">AMALIY TOPSHIRIQ</span>
+<h2>Mustaqil Ish - 3</h2>
+<p>Quyidagi vazifalarni ketma-ket bajaring.</p>
+</div>
+</div>
+<div class="combined-task-grid">
+<div class="combined-task-card">
+<div class="combined-task-number">1</div>
+<div class="combined-task-content">
+<h3>Manzil metodini yarating</h3>
+<p>
+          Yuqoridagi <code>Student</code> classiga
+          <code>get_address</code> nomli yangi metod qo‘shing.
+        </p>
+</div>
+</div>
+<div class="combined-task-card">
+<div class="combined-task-number">2</div>
+<div class="combined-task-content">
+<h3>Natijani qaytaring</h3>
+<p>
+<code>get_address</code> metodi talabaning
+          <code>address</code> atributini chiroyli matn shaklida qaytarsin.
+        </p>
+</div>
+</div>
+<div class="combined-task-card">
+<div class="combined-task-number">3</div>
+<div class="combined-task-content">
+<h3>Metodni chaqiring</h3>
+<p class="combined-task-code-line">
+<code>print(abdulla.get_address())</code>
+</p>
+<p>Natijani konsolda tekshiring.</p>
+</div>
+</div>
+<div class="combined-task-card">
+<div class="combined-task-number">4</div>
+<div class="combined-task-content">
+<h3>Tug‘ilgan yilni hisoblang</h3>
+<p>
+<code>Student</code> classiga <code>age</code> atributini kiriting.
+          So‘ng <code>current_year</code> parametrini qabul qiladigan
+          <code>get_birth_year</code> metodini yarating.
+        </p>
+</div>
+</div>
+</div>
+<div class="combined-task-example">
+<strong>Kutilgan hisob:</strong>
+<code>tug‘ilgan_yil = current_year - self.age</code>
+</div>
+</div>
+</div>
+<!-- Slide 16: Parametr qabul qiluvchi metodlar -->
+<div aria-hidden="true" aria-label="19 / 24" aria-roledescription="slayd" class="slide bg-slate-900 text-white" role="group" tabindex="-1">
+<h2 class="text-4xl font-bold mb-6 text-yellow-400">Parametr qabul qiluvchi Metodlar</h2>
+<p class="text-gray-300 mb-6 text-lg max-w-4xl">Metod ham oddiy funksiya kabi <code>self</code> dan keyin qo‘shimcha parametrlar qabul qilishi mumkin. Quyidagi misolda joriy yil avtomatik olinadi.</p>
+<div class="code-block relative group w-full max-w-4xl !text-sm">
+<button aria-label="Kodni nusxalash" class="copy-btn" onclick="copyCode(this)" type="button"><i class="fas fa-copy"></i> Copy</button>
+<span class="syntax-k">from</span> datetime <span class="syntax-k">import</span> date<br/><br/>
+<span class="syntax-k">class</span> <span class="syntax-cls">Student</span>:<br/>
+    <span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br/>
+        <span class="syntax-p">self</span>.name = name<br/><br/>
+    <span class="syntax-c"># birth_year — metodga tashqaridan beriladigan parametr</span><br/>
+    <span class="syntax-k">def</span> <span class="syntax-f">get_age</span>(<span class="syntax-p">self</span>, birth_year):<br/>
+        current_year = date.today().year<br/>
+        age = current_year - birth_year<br/>
+        <span class="syntax-k">return</span> <span class="syntax-s">f"{self.name}ning taxminiy yoshi {age} da"</span><br/><br/>
+student1 = <span class="syntax-cls">Student</span>(name=<span class="syntax-s">"Sumayya"</span>)<br/>
+<span class="syntax-f">print</span>(student1.<span class="syntax-f">get_age</span>(<span class="syntax-n">2012</span>))
+</div>
+</div>
+<!-- Slide 17: Mustaqil ish 4 -->
+
+<!-- Slide 17: THE ULTIMATE HOMEWORK (New Visual Design) -->
+<div aria-hidden="true" aria-label="20 / 24" aria-roledescription="slayd" class="slide bg-red-50" role="group" tabindex="-1">
+<h2 class="text-4xl font-black text-red-500 mb-6"><i class="fas fa-bug mr-3"></i>Eng ko‘p uchraydigan xatolar</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-6xl w-full text-left">
+<div class="bg-white p-5 rounded-2xl shadow border-l-8 border-red-400"><b>1. <code>self</code>ni unutish</b><pre class="mt-3 text-sm bg-slate-900 text-red-300 p-3 rounded-lg overflow-x-auto">def get_data():  # xato</pre><pre class="mt-2 text-sm bg-slate-900 text-green-300 p-3 rounded-lg overflow-x-auto">def get_data(self):</pre></div>
+<div class="bg-white p-5 rounded-2xl shadow border-l-8 border-orange-400"><b>2. Argument yetishmasligi</b><pre class="mt-3 text-sm bg-slate-900 text-red-300 p-3 rounded-lg overflow-x-auto">Student("Ali")</pre><p class="text-sm text-gray-600 mt-2">Agar <code>age</code> ham majburiy bo‘lsa, uni ham berish kerak.</p></div>
+<div class="bg-white p-5 rounded-2xl shadow border-l-8 border-yellow-400"><b>3. Metod qavsini unutish</b><pre class="mt-3 text-sm bg-slate-900 text-red-300 p-3 rounded-lg overflow-x-auto">print(student.get_data)</pre><pre class="mt-2 text-sm bg-slate-900 text-green-300 p-3 rounded-lg overflow-x-auto">print(student.get_data())</pre></div>
+<div class="bg-white p-5 rounded-2xl shadow border-l-8 border-purple-400"><b>4. Noto‘g‘ri joylashtirish</b><p class="text-sm text-gray-600 mt-3"><code>self.name = name</code> qatori <code>__init__</code> ichida va to‘g‘ri chekinish bilan yozilishi kerak.</p></div>
+</div>
+</div><div aria-hidden="true" aria-label="21 / 24" aria-roledescription="slayd" class="slide bg-slate-50 !items-start !justify-start" role="group" tabindex="-1">
+<div class="max-w-4xl w-full mx-auto p-12 pt-16 relative">
+<div class="flex items-center gap-4 mb-8 border-b-2 border-gray-200 pb-4">
+<i class="fas fa-list-ul text-4xl text-pdp-cyan"></i>
+<h2 class="text-5xl font-black text-pdp-dark tracking-tighter">Homework</h2>
+</div>
+<!-- Right floating Cyan Bar (decoration) -->
+<div class="absolute right-8 top-32 w-1.5 h-64 bg-pdp-cyan rounded-full hidden md:block"></div>
+<div class="scroll-container w-full h-[500px] overflow-y-auto pr-4 space-y-5">
+<!-- Task 1 -->
+<div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative">
+<div class="flex gap-4 items-center mb-2">
+<div class="w-8 h-8 bg-pdp-dark text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">1</div>
+<h4 class="font-bold text-xl text-pdp-dark">Class yaratish</h4>
+</div>
+<p class="text-gray-600 pl-12 homework-task-text"><b>User</b> nomli class yarating.</p>
+</div>
+<!-- Task 2 -->
+<div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative">
+<div class="flex gap-4 items-center mb-2">
+<div class="w-8 h-8 bg-pdp-dark text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">2</div>
+<h4 class="font-bold text-xl text-pdp-dark">Xususiyatlar (Atributlar)</h4>
+</div>
+<p class="text-gray-600 pl-12">Classning quyidagi atributlari <code>__init__</code> ichida yoziladi:<br/><span class="text-pink-600 bg-pink-50 px-2 py-1 rounded mt-2 inline-block font-mono text-sm">(first_name, last_name, age, email, phone_number va hokazo)</span></p>
+</div>
+<!-- Task 3 -->
+<div class="bg-white p-6 rounded-2xl border-2 border-yellow-400 shadow-sm relative">
+<div class="flex gap-4 items-center mb-2">
+<div class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">3</div>
+<h4 class="font-bold text-xl text-pdp-dark">Ma'lumot olish metodi</h4>
+</div>
+<p class="text-gray-600 pl-12">Classga <code>get_data</code> degan metod qo'shing. Bu metod classga tegishli ma'lumotlarni chiroyli formatda qaytarsin.</p>
+</div>
+<!-- Task 4 -->
+<div class="bg-white p-6 rounded-2xl border-2 border-yellow-400 shadow-sm relative">
+<div class="flex gap-4 items-center mb-2">
+<div class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">4</div>
+<h4 class="font-bold text-xl text-pdp-dark">Ism va Familiyani birlashtirish</h4>
+</div>
+<p class="text-gray-600 pl-12"><code>first_name</code> va <code>last_name</code> larni birlashtirib qaytaradigan yana bir metod yarating.</p>
+</div>
+<!-- Task 5 -->
+<div class="bg-white p-6 rounded-2xl border-2 border-yellow-400 shadow-sm relative">
+<div class="flex gap-4 items-center mb-2">
+<div class="w-8 h-8 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-sm shrink-0">5</div>
+<h4 class="font-bold text-xl text-pdp-dark">Obyektlar yaratish va ishlatish</h4>
+</div>
+<p class="text-gray-600 pl-12">Classdan kamida <b>5 ta obyekt</b> yarating (5 ta turli odam ma'lumotlari bilan). Ularning xususiyatlari (o'zgaruvchilar) va metodlarini konsolda chop eting.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 18: Extra Homework -->
+<div aria-hidden="true" aria-label="22 / 24" aria-roledescription="slayd" class="slide bg-white !items-start !justify-start" role="group" tabindex="-1">
+<div class="max-w-4xl w-full mx-auto p-12 pt-16">
+<div class="flex items-center gap-4 mb-10 border-b-2 border-gray-200 pb-4">
+<i class="fas fa-star text-4xl text-yellow-400"></i>
+<h2 class="text-5xl font-black text-pdp-dark tracking-tighter">Extra Homework</h2>
+<span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded text-sm font-bold uppercase ml-4 hidden md:inline-block">Qo'shimcha</span>
+</div>
+<div class="grid grid-cols-1 gap-6 w-full text-left">
+<!-- Extra 1 -->
+<div class="bg-blue-50 p-6 rounded-2xl border border-blue-200 hover:shadow-lg transition transform hover:-translate-y-1">
+<div class="flex items-center gap-3 mb-3">
+<i class="fas fa-book-open text-3xl text-blue-500"></i>
+<h3 class="font-bold text-2xl text-pdp-dark">1. "Kutubxona" Loyihasi</h3>
+</div>
+<p class="text-gray-700 text-lg"><code>Book</code> degan class yarating. Uning atributlari: <code>nomi</code>, <code>muallifi</code>, <code>betlar_soni</code>. Shuningdek, <code>read_book()</code> metodi bo‘lsin va u <i class="text-pdp-cyan font-semibold">"Siz [nomi] kitobini o‘qiyapsiz"</i> degan matnni qaytarsin. 3 xil kitob obyekti yarating va metod natijasini <code>print()</code> orqali chiqaring.</p>
+</div>
+<!-- Extra 2 -->
+<div class="bg-purple-50 p-6 rounded-2xl border border-purple-200 hover:shadow-lg transition transform hover:-translate-y-1">
+<div class="flex items-center gap-3 mb-3">
+<i class="fas fa-paw text-3xl text-purple-500"></i>
+<h3 class="font-bold text-2xl text-pdp-dark">2. "Uy hayvonlari" Loyihasi</h3>
+</div>
+<p class="text-gray-700 text-lg"><code>Animal</code> degan class yarating. Xususiyatlari: <code>turi</code> (masalan, it, mushuk), <code>laqabi</code>, <code>yoshi</code>. Unda <code>make_sound()</code> metodi bo'lsin va hayvon turiga qarab ixtiyoriy ovoz qaytarsin (Masalan, agar mushuk bo'lsa "Miyov-miyov").</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Slide 19: Final -->
+<div aria-hidden="true" aria-label="23 / 24" aria-roledescription="slayd" class="slide bg-yellow-50" role="group" tabindex="-1">
+<div class="max-w-5xl w-full bg-white p-8 md:p-10 rounded-3xl shadow-xl border-b-8 border-yellow-400">
+<h2 class="text-4xl font-black text-pdp-dark mb-7"><i class="fas fa-question-circle text-yellow-500 mr-3"></i>Mini-test</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+<div class="bg-gray-50 p-5 rounded-xl"><b>1.</b> Class va obyekt o‘rtasidagi farq nima?</div>
+<div class="bg-gray-50 p-5 rounded-xl"><b>2.</b> <code>self</code> nimani bildiradi?</div>
+<div class="bg-gray-50 p-5 rounded-xl"><b>3.</b> <code>__init__</code> qachon chaqiriladi?</div>
+<div class="bg-gray-50 p-5 rounded-xl"><b>4.</b> Atribut va metod o‘rtasidagi farq nima?</div>
+<div class="bg-gray-50 p-5 rounded-xl md:col-span-2"><b>5.</b> Nima uchun <code>student.get_data()</code> oxirida qavs yoziladi?</div>
+</div>
+<details class="mt-6 text-left bg-cyan-50 border border-cyan-200 rounded-xl p-5">
+<summary class="font-bold cursor-pointer text-pdp-cyan">Javoblarni ko‘rish</summary>
+<ol class="mt-4 space-y-2 text-gray-700 list-decimal pl-5"><li>Class — qolip, obyekt — shu qolipdan yaratilgan aniq nusxa.</li><li>Metod ishlayotgan ayni obyektni.</li><li>Obyekt yaratilganda avtomatik.</li><li>Atribut ma’lumot, metod esa harakat.</li><li>Qavs metodni ishga tushiradi.</li></ol>
+</details>
+</div>
+</div><div aria-hidden="true" aria-label="24 / 24" aria-roledescription="slayd" class="slide" role="group" tabindex="-1">
+<div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mb-8 shadow-2xl shadow-cyan-100 animate-pulse">
+<i class="fas fa-flag-checkered text-5xl text-white"></i>
+</div>
+<h1 class="text-6xl font-black text-pdp-dark mb-6">Mavzu shulardan iborat edi!</h1>
+<p class="text-2xl font-bold text-pdp-cyan mb-2">Savollar bormi?</p>
+<p class="text-xl text-gray-400 max-w-lg leading-relaxed mb-10">Siz class, obyekt, atribut, <code>self</code>, <code>__init__</code> va metodlarning asoslarini o‘rgandingiz. Keyingi OOP darslarida meros olish, inkapsulyatsiya va polimorfizm bilan tanishamiz.</p>
+<div class="flex gap-4">
+<button class="bg-pdp-dark text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-slate-800 transition-all active:scale-95" onclick="currentSlide = 0; update({ focusSlide: true });" type="button">
+                        BOSHIGA QAYTISH
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('slidesWrapper');
+
+        // slidesWrapper ichida tasodifan qolib ketgan oddiy matn tugunlari
+        // flex element sifatida joy egallamasligi uchun olib tashlanadi.
+        Array.from(wrapper.childNodes).forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+                node.remove();
+            }
+        });
+        const counter = document.getElementById('slide-counter');
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const total = slides.length;
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+
+        function update({ focusSlide = false } = {}) {
+            currentSlide = Math.max(0, Math.min(currentSlide, total - 1));
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counter.innerText = `${currentSlide + 1} / ${total}`;
+
+            slides.forEach((slide, index) => {
+                const isActive = index === currentSlide;
+                slide.setAttribute('aria-hidden', String(!isActive));
+                slide.inert = !isActive;
+            });
+
+            prevButton.disabled = currentSlide === 0;
+            nextButton.disabled = currentSlide === total - 1;
+
+            if (focusSlide) {
+                slides[currentSlide].focus({ preventScroll: true });
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < total - 1) {
+                currentSlide++;
+                update({ focusSlide: true });
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                update({ focusSlide: true });
+            }
+        }
+
+        function showCopyFeedback(button, success) {
+            const originalHTML = button.dataset.originalHtml || button.innerHTML;
+            button.dataset.originalHtml = originalHTML;
+            button.innerHTML = success
+                ? '<i class="fas fa-check"></i> Nusxalandi!'
+                : '<i class="fas fa-times"></i> Xatolik';
+            button.classList.toggle('bg-green-500', success);
+            button.classList.toggle('border-green-600', success);
+
+            window.setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.classList.remove('bg-green-500', 'border-green-600');
+            }, 1800);
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.setAttribute('readonly', '');
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            const copied = document.execCommand('copy');
+            document.body.removeChild(textArea);
+            if (!copied) throw new Error('Copy command failed');
+        }
+
+        async function copyCode(button) {
+            const clone = button.parentElement.cloneNode(true);
+            clone.querySelector('button')?.remove();
+            const codeText = clone.innerText.trim();
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(codeText);
+                } else {
+                    fallbackCopy(codeText);
+                }
+                showCopyFeedback(button, true);
+            } catch (error) {
+                console.error('Kodni nusxalashda xatolik:', error);
+                showCopyFeedback(button, false);
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            const interactiveElement = event.target.closest('button, input, textarea, select, a, summary');
+            if (interactiveElement) return;
+
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                prevSlide();
+            } else if (event.key === 'Home') {
+                event.preventDefault();
+                currentSlide = 0;
+                update({ focusSlide: true });
+            } else if (event.key === 'End') {
+                event.preventDefault();
+                currentSlide = total - 1;
+                update({ focusSlide: true });
+            }
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const touchArea = document.getElementById('touchArea');
+
+        touchArea.addEventListener('touchstart', (event) => {
+            touchStartX = event.changedTouches[0].screenX;
+            touchStartY = event.changedTouches[0].screenY;
+        }, { passive: true });
+
+        touchArea.addEventListener('touchend', (event) => {
+            const deltaX = event.changedTouches[0].screenX - touchStartX;
+            const deltaY = event.changedTouches[0].screenY - touchStartY;
+
+            if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                deltaX < 0 ? nextSlide() : prevSlide();
+            }
+        }, { passive: true });
+
+        update();
+</script>
+</body>
+</html>

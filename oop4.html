@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDP Junior - 12-dars: OOP Encapsulation va Amaliy Vositalar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --cyan:#00D1D1; --dark:#0F172A; }
+    * { box-sizing: border-box; }
+    body { font-family:'Montserrat',sans-serif; background:#fff; overflow:hidden; touch-action:pan-y; }
+    code, pre, .font-code { font-family:'Fira Code',monospace; }
+    .text-pdp-cyan { color:var(--cyan); }
+    .bg-pdp-cyan { background:var(--cyan); }
+    .text-pdp-dark { color:var(--dark); }
+    .bg-pdp-dark { background:var(--dark); }
+
+    .slider-window { width:100%; height:calc(100vh - 80px); position:relative; overflow:hidden; }
+    .slides-wrapper { display:flex; width:100%; height:100%; transition:transform .58s cubic-bezier(.4,0,.2,1); }
+    .slide { min-width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; overflow-y:auto; position:relative; }
+    .slide > * { flex-shrink:0; }
+
+    .pdp-logo-fixed { position:fixed; top:15px; left:24px; z-index:100; display:flex; align-items:center; gap:12px; pointer-events:none; }
+    .pdp-logo-circle { width:45px; height:45px; background:var(--cyan); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,209,209,.25); }
+    .pdp-logo-icon { width:28px; height:14px; background:var(--dark); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+    .pdp-logo-text { display:flex; flex-direction:column; line-height:.9; }
+
+    .code-block { font-family:'Fira Code',monospace; background:#1e1e1e; color:#d4d4d4; padding:1.35rem; border-radius:1rem; text-align:left; position:relative; width:100%; margin:.75rem 0; font-size:.9rem; border:1px solid #333; box-shadow:0 12px 28px rgba(0,0,0,.18); overflow-x:auto; }
+    .copy-btn { position:absolute; top:9px; right:9px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:white; padding:5px 9px; border-radius:7px; font:700 .7rem 'Montserrat',sans-serif; cursor:pointer; z-index:5; }
+    .copy-btn:hover { background:rgba(255,255,255,.2); }
+    .code-label { position:absolute; top:-11px; left:20px; padding:4px 10px; border-radius:999px; color:#fff; font:800 .62rem 'Montserrat',sans-serif; letter-spacing:.08em; }
+
+    .syntax-k { color:#569cd6; font-weight:700; }
+    .syntax-f { color:#dcdcaa; }
+    .syntax-s { color:#ce9178; }
+    .syntax-c { color:#6a9955; font-style:italic; }
+    .syntax-n { color:#b5cea8; }
+    .syntax-p { color:#9cdcfe; }
+    .syntax-cls { color:#4ec9b0; }
+    .syntax-dec { color:#c586c0; }
+
+    .progress-track { position:fixed; left:0; right:0; top:78px; height:3px; background:#eef2f7; z-index:90; }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--cyan),#3b82f6); transition:width .35s ease; }
+    .pill { display:inline-flex; align-items:center; gap:.45rem; border-radius:999px; padding:.45rem .8rem; font-size:.72rem; font-weight:800; }
+    .glass { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(8px); }
+    .float { animation:float 2.8s ease-in-out infinite; }
+    .pulse-soft { animation:pulseSoft 2s ease-in-out infinite; }
+    .flow-dot { animation:flow 1.8s linear infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    @keyframes pulseSoft { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+    @keyframes flow { 0%{transform:translateX(-60px);opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{transform:translateX(60px);opacity:0} }
+
+    ::-webkit-scrollbar { width:8px; height:8px; }
+    ::-webkit-scrollbar-track { background:#f1f5f9; }
+    ::-webkit-scrollbar-thumb { background:var(--cyan); border-radius:10px; }
+    @media (max-width:768px) {
+      .slide { padding:1.35rem; justify-content:flex-start; padding-top:2rem; }
+      .pdp-logo-fixed { left:12px; }
+      .pdp-logo-text { display:none; }
+      .code-block { font-size:.72rem; padding:1rem; }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+  <div class="pdp-logo-fixed">
+    <div class="pdp-logo-circle"><div class="pdp-logo-icon"><span class="text-[8px] text-[#00D1D1] font-bold">&gt;_</span></div></div>
+    <div class="pdp-logo-text"><span class="text-pdp-dark font-black text-xl tracking-tighter">PDP</span><span class="text-pdp-cyan font-bold text-sm tracking-tight">Junior</span></div>
+  </div>
+
+  <header class="h-[80px] w-full flex items-center justify-end px-4 md:px-12 bg-white z-50 shrink-0 border-b border-gray-100">
+    <div class="flex gap-3 items-center">
+      <button aria-label="Oldingi slayd" onclick="prevSlide()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-cyan-400 hover:text-cyan-500 flex items-center justify-center transition-all"><i class="fas fa-chevron-left"></i></button>
+      <span id="slide-counter" class="text-sm font-bold text-gray-400 min-w-[72px] text-center">1 / 18</span>
+      <button aria-label="Keyingi slayd" onclick="nextSlide()" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center transition-all active:scale-90"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </header>
+  <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+
+  <main class="slider-window" id="touchArea">
+    <div class="slides-wrapper" id="slidesWrapper">
+
+      <!-- 1. Intro -->
+      <section class="slide">
+        <span class="pill bg-cyan-50 text-cyan-600 border border-cyan-100 uppercase tracking-widest">Dars 12</span>
+        <h1 class="text-6xl md:text-8xl font-black text-pdp-dark leading-none tracking-tighter mt-5">OOP</h1>
+        <h2 class="text-2xl md:text-4xl font-black text-pdp-cyan mt-3">Encapsulation va amaliy vositalar</h2>
+        <p class="text-gray-500 text-lg mt-5 max-w-3xl">Obyekt ichidagi ma’lumotni himoyalash, tekshirish va klassni professional boshqarish.</p>
+        <div class="mt-10 flex gap-5 md:gap-8">
+          <div class="w-20 h-20 md:w-24 md:h-24 bg-cyan-100 rounded-3xl flex items-center justify-center text-cyan-600 text-4xl md:text-5xl shadow-lg float"><i class="fas fa-shield-halved"></i></div>
+          <div class="w-20 h-20 md:w-24 md:h-24 bg-blue-100 rounded-3xl flex items-center justify-center text-blue-600 text-4xl md:text-5xl shadow-lg float" style="animation-delay:.2s"><i class="fas fa-gears"></i></div>
+          <div class="w-20 h-20 md:w-24 md:h-24 bg-purple-100 rounded-3xl flex items-center justify-center text-purple-600 text-4xl md:text-5xl shadow-lg float" style="animation-delay:.4s"><i class="fas fa-cubes"></i></div>
+        </div>
+      </section>
+
+      <!-- 2. Roadmap -->
+      <section class="slide bg-slate-50">
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark mb-4">OOP yo‘l xaritasi</h2>
+        <p class="text-gray-600 text-lg mb-8 max-w-4xl">Oldingi darslardagi bilimlarni bir tizimga yig‘amiz va yetishmayotgan bo‘laklarni to‘ldiramiz.</p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 w-full max-w-6xl">
+          <div class="bg-white p-5 rounded-2xl border border-green-200 shadow-sm"><i class="fas fa-check-circle text-green-500 text-3xl"></i><h3 class="font-black mt-3">Class va obyekt</h3><p class="text-xs text-gray-500 mt-2">init, self, atribut, metod</p></div>
+          <div class="bg-white p-5 rounded-2xl border border-green-200 shadow-sm"><i class="fas fa-check-circle text-green-500 text-3xl"></i><h3 class="font-black mt-3">Vorislik</h3><p class="text-xs text-gray-500 mt-2">super(), overriding</p></div>
+          <div class="bg-white p-5 rounded-2xl border border-green-200 shadow-sm"><i class="fas fa-check-circle text-green-500 text-3xl"></i><h3 class="font-black mt-3">Polimorfizm va abstraksiya</h3><p class="text-xs text-gray-500 mt-2">bir interfeys, turli natija</p></div>
+          <div class="bg-cyan-50 p-5 rounded-2xl border-2 border-cyan-400 shadow-lg pulse-soft"><i class="fas fa-shield-halved text-cyan-500 text-3xl"></i><h3 class="font-black mt-3 text-cyan-800">Encapsulation</h3><p class="text-xs text-gray-600 mt-2">nazorat, himoya, toza API</p></div>
+        </div>
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl w-full text-sm font-bold">
+          <div class="bg-blue-100 text-blue-800 rounded-xl p-3">Class atributi</div><div class="bg-purple-100 text-purple-800 rounded-xl p-3">@classmethod</div><div class="bg-amber-100 text-amber-800 rounded-xl p-3">@staticmethod</div><div class="bg-rose-100 text-rose-800 rounded-xl p-3">Composition</div>
+        </div>
+      </section>
+
+      <!-- 3. Problem -->
+      <section class="slide bg-slate-900 text-white">
+        <span class="pill bg-red-500/15 text-red-300 border border-red-400/30"><i class="fas fa-triangle-exclamation"></i> Muammo</span>
+        <h2 class="text-3xl md:text-5xl font-black mt-4">Atributlar nazoratsiz bo‘lsa...</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-5xl mt-7 items-center">
+          <div class="code-block !m-0 border-t-4 border-red-500">
+            <span class="syntax-k">class</span> <span class="syntax-cls">BankAccount</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, owner, balance):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.owner = owner<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.balance = balance<br><br>
+            account = <span class="syntax-cls">BankAccount</span>(<span class="syntax-s">"Ali"</span>, <span class="syntax-n">100000</span>)<br>
+            account.balance = <span class="syntax-n">-999999</span> <span class="syntax-c"># xato qiymat!</span>
+          </div>
+          <div class="space-y-4 text-left">
+            <div class="glass rounded-2xl p-5"><i class="fas fa-xmark text-red-400 mr-2"></i><b>Istalgan joydan</b> qiymat o‘zgartiriladi.</div>
+            <div class="glass rounded-2xl p-5"><i class="fas fa-xmark text-red-400 mr-2"></i>Tekshiruv va qoida <b>bitta joyda emas</b>.</div>
+            <div class="glass rounded-2xl p-5"><i class="fas fa-xmark text-red-400 mr-2"></i>Obyekt <b>noto‘g‘ri holatga</b> tushib qoladi.</div>
+          </div>
+        </div>
+        <p class="mt-7 text-gray-300 max-w-3xl">Encapsulation ma’lumotni shunchaki yashirmaydi — uni <b class="text-cyan-300">to‘g‘ri yo‘l bilan boshqarishga majbur qiladi</b>.</p>
+      </section>
+
+      <!-- 4. Definition -->
+      <section class="slide">
+        <h2 class="text-4xl md:text-5xl font-black text-pdp-dark">Encapsulation nima?</h2>
+        <p class="text-lg text-gray-600 mt-4 max-w-4xl">Ma’lumot va unga tegishli qoidalarni bir klass ichida saqlash, tashqi kodga esa faqat xavfsiz interfeys berish.</p>
+        <div class="relative mt-8 w-full max-w-5xl">
+          <div class="bg-cyan-50 border-2 border-cyan-300 rounded-[2rem] p-7 md:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+              <div class="bg-white rounded-2xl p-5 shadow-md"><i class="fas fa-database text-blue-500 text-4xl"></i><h3 class="font-black mt-3">Ma’lumot</h3><p class="text-sm text-gray-500">__balance</p></div>
+              <div class="bg-white rounded-2xl p-5 shadow-md border-2 border-cyan-400"><i class="fas fa-shield-halved text-cyan-500 text-4xl"></i><h3 class="font-black mt-3">Qoidalar</h3><p class="text-sm text-gray-500">getter, setter, metodlar</p></div>
+              <div class="bg-white rounded-2xl p-5 shadow-md"><i class="fas fa-door-open text-purple-500 text-4xl"></i><h3 class="font-black mt-3">Interfeys</h3><p class="text-sm text-gray-500">account.balance</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-7 bg-green-50 border border-green-200 rounded-2xl px-6 py-4 text-green-800 font-bold"><i class="fas fa-lightbulb mr-2"></i>“Qanday saqlangan?” emas, “Qanday ishlataman?” muhim.</div>
+      </section>
+
+      <!-- 5. Access conventions -->
+      <section class="slide bg-slate-50">
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark">Python’da 3 xil ko‘rinish</h2>
+        <p class="text-gray-600 mt-3 mb-7">Python qat’iy access modifier ishlatmaydi; nomlash kelishuvlari orqali niyatni bildiradi.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-6xl text-left">
+          <div class="bg-white rounded-2xl p-6 border-t-4 border-green-500 shadow-md"><div class="flex justify-between"><span class="pill bg-green-100 text-green-700">PUBLIC</span><i class="fas fa-lock-open text-green-500 text-3xl"></i></div><h3 class="font-code font-bold text-xl mt-4">self.name</h3><p class="text-sm text-gray-500 mt-3">Tashqaridan erkin ishlatish uchun.</p></div>
+          <div class="bg-white rounded-2xl p-6 border-t-4 border-amber-500 shadow-md"><div class="flex justify-between"><span class="pill bg-amber-100 text-amber-700">PROTECTED</span><i class="fas fa-user-shield text-amber-500 text-3xl"></i></div><h3 class="font-code font-bold text-xl mt-4">self._score</h3><p class="text-sm text-gray-500 mt-3">“Ichki foydalanish uchun” degan kelishuv. Texnik jihatdan ochiq.</p></div>
+          <div class="bg-white rounded-2xl p-6 border-t-4 border-red-500 shadow-md"><div class="flex justify-between"><span class="pill bg-red-100 text-red-700">PRIVATE</span><i class="fas fa-lock text-red-500 text-3xl"></i></div><h3 class="font-code font-bold text-xl mt-4">self.__balance</h3><p class="text-sm text-gray-500 mt-3">Name mangling orqali tasodifiy tashqi murojaatni qiyinlashtiradi.</p></div>
+        </div>
+        <div class="mt-7 max-w-4xl bg-blue-50 border border-blue-200 rounded-2xl p-4 text-blue-900"><b>Muhim:</b> `_protected` va `__private` xavfsizlik devori emas; ular klass API’sini toza saqlash vositasi.</div>
+      </section>
+
+      <!-- 6. Getter -->
+      <section class="slide">
+        <div class="flex items-center gap-3"><i class="fas fa-eye text-cyan-500 text-4xl"></i><h2 class="text-3xl md:text-5xl font-black text-pdp-dark">@property — xavfsiz o‘qish</h2></div>
+        <p class="text-gray-600 mt-3 max-w-4xl">Private atributni metod kabi tekshiramiz, lekin tashqarida oddiy atribut kabi ishlatamiz.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6 items-center">
+          <div class="code-block !m-0 border-t-4 border-cyan-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">BankAccount</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, owner, balance):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.owner = owner<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.__balance = balance<br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-dec">@property</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">balance</span>(<span class="syntax-p">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-p">self</span>.__balance
+          </div>
+          <div class="space-y-4 text-left">
+            <div class="bg-slate-900 text-white rounded-2xl p-5 font-code">print(account.<span class="text-cyan-300">balance</span>)</div>
+            <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-5"><b>Qavssiz chaqiriladi:</b><br><code>account.balance</code>, <samp>account.balance()</samp> emas.</div>
+            <div class="bg-green-50 border border-green-200 rounded-2xl p-5"><i class="fas fa-check text-green-600 mr-2"></i>Tashqi kod private nomni bilishi shart emas.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Setter -->
+      <section class="slide bg-slate-900 text-white">
+        <div class="flex items-center gap-3"><i class="fas fa-filter-circle-dollar text-green-400 text-4xl"></i><h2 class="text-3xl md:text-5xl font-black">Setter — qiymatni tekshirish</h2></div>
+        <p class="text-gray-300 mt-3 max-w-4xl">Yangi qiymat private atributga yozilishidan oldin qoida ishlaydi.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6 items-center">
+          <div class="code-block !m-0 border-t-4 border-green-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-dec">@property</span><br>
+            <span class="syntax-k">def</span> <span class="syntax-f">balance</span>(<span class="syntax-p">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-p">self</span>.__balance<br><br>
+            <span class="syntax-dec">@balance.setter</span><br>
+            <span class="syntax-k">def</span> <span class="syntax-f">balance</span>(<span class="syntax-p">self</span>, value):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">if</span> value &lt; <span class="syntax-n">0</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">raise</span> <span class="syntax-cls">ValueError</span>(<span class="syntax-s">"Balans manfiy bo'lmaydi"</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.__balance = value
+          </div>
+          <div class="space-y-4 text-left">
+            <div class="glass rounded-2xl p-5"><code>account.balance = 250000</code><br><span class="text-green-300 font-bold">✓ qabul qilinadi</span></div>
+            <div class="glass rounded-2xl p-5"><code>account.balance = -50</code><br><span class="text-red-300 font-bold">✗ ValueError</span></div>
+            <div class="bg-green-500/10 border border-green-400/30 rounded-2xl p-5">Tekshiruv barcha joyda emas, <b>bitta setter ichida</b> saqlanadi.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Better methods -->
+      <section class="slide bg-slate-50">
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark">Har doim setter kerakmi?</h2>
+        <p class="text-gray-600 mt-3 max-w-4xl">Balans kabi biznes qiymatlar uchun maxsus metodlar ko‘pincha yanada tushunarli.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6">
+          <div class="code-block !m-0 border-t-4 border-blue-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">def</span> <span class="syntax-f">deposit</span>(<span class="syntax-p">self</span>, amount):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">if</span> amount &lt;= <span class="syntax-n">0</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">raise</span> <span class="syntax-cls">ValueError</span>(<span class="syntax-s">"Musbat summa kiriting"</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.__balance += amount<br><br>
+            <span class="syntax-k">def</span> <span class="syntax-f">withdraw</span>(<span class="syntax-p">self</span>, amount):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">if</span> amount &gt; <span class="syntax-p">self</span>.__balance:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">raise</span> <span class="syntax-cls">ValueError</span>(<span class="syntax-s">"Mablag' yetarli emas"</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.__balance -= amount
+          </div>
+          <div class="flex flex-col justify-center gap-4 text-left">
+            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm"><span class="pill bg-red-100 text-red-700">NOANIQ</span><p class="font-code mt-3">account.balance -= 50000</p></div>
+            <div class="bg-white p-5 rounded-2xl border-2 border-green-300 shadow-md"><span class="pill bg-green-100 text-green-700">ANIQ</span><p class="font-code mt-3">account.withdraw(50000)</p></div>
+            <p class="text-gray-600"><b>Metod nomi</b> nima sodir bo‘layotganini va qaysi qoidalar ishlashini ochiq ko‘rsatadi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Read-only -->
+      <section class="slide">
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark">Read-only property</h2>
+        <p class="text-gray-600 mt-3 max-w-4xl">Getter bor, setter yo‘q — qiymatni tashqaridan to‘g‘ridan-to‘g‘ri o‘zgartirib bo‘lmaydi.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6 items-center">
+          <div class="code-block !m-0 border-t-4 border-purple-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">Student</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, first_name, last_name):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.first_name = first_name<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.last_name = last_name<br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-dec">@property</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">full_name</span>(<span class="syntax-p">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.first_name} {self.last_name}"</span>
+          </div>
+          <div class="space-y-4 text-left">
+            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 font-code">print(student.full_name)</div>
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-5 font-code">student.full_name = "Yangi ism"<br><span class="text-red-600 font-bold">AttributeError</span></div>
+            <p class="text-gray-600">Hisoblanadigan qiymatni alohida saqlash shart emas; u kerak paytda yaratiladi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Name mangling -->
+      <section class="slide bg-slate-900 text-white">
+        <h2 class="text-3xl md:text-5xl font-black">__private aslida qanday ishlaydi?</h2>
+        <p class="text-gray-300 mt-3 max-w-4xl">Python private nomni ichkarida o‘zgartirib saqlaydi. Bu jarayon <b class="text-cyan-300">name mangling</b> deyiladi.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-6xl mt-7 items-center">
+          <div class="glass p-6 rounded-2xl"><div class="font-code text-xl">self.__balance</div><p class="text-sm text-gray-400 mt-3">Klass ichida yoziladi</p></div>
+          <div class="text-cyan-400 text-4xl"><i class="fas fa-arrow-right"></i></div>
+          <div class="glass p-6 rounded-2xl border-cyan-400/40"><div class="font-code text-xl text-cyan-300">_BankAccount__balance</div><p class="text-sm text-gray-400 mt-3">Ichki nomga aylantiriladi</p></div>
+        </div>
+        <div class="mt-8 max-w-4xl bg-amber-500/10 border border-amber-400/30 rounded-2xl p-5 text-amber-100"><i class="fas fa-circle-info mr-2"></i>Bu mutlaq maxfiylik emas. Tashqi kod ichki nomga murojaat qila oladi, lekin bunday qilish klass qoidalarini buzadi.</div>
+      </section>
+
+      <!-- 11. Class vs instance -->
+      <section class="slide bg-slate-50">
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark">Class atributi va instance atributi</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-7">
+          <div class="code-block !m-0 border-t-4 border-blue-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">Student</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;school = <span class="syntax-s">"PDP Junior"</span> <span class="syntax-c"># class atributi</span><br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name <span class="syntax-c"># instance atributi</span>
+          </div>
+          <div class="grid grid-cols-1 gap-4 text-left">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5"><h3 class="font-black text-blue-800">Class atributi</h3><p class="text-sm text-gray-600 mt-2">Barcha obyektlar uchun umumiy: <code>Student.school</code></p></div>
+            <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-5"><h3 class="font-black text-cyan-800">Instance atributi</h3><p class="text-sm text-gray-600 mt-2">Har bir obyektga alohida: <code>student.name</code></p></div>
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 font-code text-sm">ali.name → "Ali"<br>vali.name → "Vali"<br>ali.school → "PDP Junior"<br>vali.school → "PDP Junior"</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. classmethod -->
+      <section class="slide">
+        <div class="flex items-center gap-3"><i class="fas fa-people-group text-purple-500 text-4xl"></i><h2 class="text-3xl md:text-5xl font-black text-pdp-dark">@classmethod</h2></div>
+        <p class="text-gray-600 mt-3 max-w-4xl">Obyekt emas, klass bilan ishlaydi. Birinchi parametr odatda <code>cls</code>.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6 items-center">
+          <div class="code-block !m-0 border-t-4 border-purple-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">Student</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;count = <span class="syntax-n">0</span><br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-cls">Student</span>.count += <span class="syntax-n">1</span><br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-dec">@classmethod</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">get_count</span>(<span class="syntax-p">cls</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-p">cls</span>.count
+          </div>
+          <div class="space-y-4 text-left">
+            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 font-code">Student.get_count()</div>
+            <div class="bg-white border border-gray-200 rounded-2xl p-5"><b>Qachon?</b><p class="text-gray-600 mt-2">Umumiy hisoblagich, klass sozlamasi yoki alternativ constructor kerak bo‘lganda.</p></div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5"><code>cls</code> qaysi klass chaqirgan bo‘lsa, o‘sha klassni bildiradi.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Alternative constructor -->
+      <section class="slide bg-slate-900 text-white">
+        <h2 class="text-3xl md:text-5xl font-black">Classmethod: alternativ constructor</h2>
+        <p class="text-gray-300 mt-3 max-w-4xl">Ma’lumot boshqa formatda kelsa, classmethod uni obyektga aylantiradi.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6">
+          <div class="code-block !m-0 border-t-4 border-purple-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">User</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name, age):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.age = age<br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-dec">@classmethod</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">from_string</span>(<span class="syntax-p">cls</span>, text):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name, age = text.split(<span class="syntax-s">","</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-p">cls</span>(name, int(age))
+          </div>
+          <div class="flex flex-col justify-center gap-4 text-left">
+            <div class="glass rounded-2xl p-5 font-code">user = User.from_string("Ali,14")</div>
+            <div class="glass rounded-2xl p-5"><i class="fas fa-arrow-down text-cyan-300 mr-2"></i>Matn ajratiladi</div>
+            <div class="glass rounded-2xl p-5"><i class="fas fa-arrow-down text-cyan-300 mr-2"></i>Yosh <code>int</code> ga o‘tkaziladi</div>
+            <div class="glass rounded-2xl p-5"><i class="fas fa-check text-green-300 mr-2"></i>Yangi <code>User</code> obyekt qaytadi</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. staticmethod -->
+      <section class="slide bg-slate-50">
+        <div class="flex items-center gap-3"><i class="fas fa-screwdriver-wrench text-amber-500 text-4xl"></i><h2 class="text-3xl md:text-5xl font-black text-pdp-dark">@staticmethod</h2></div>
+        <p class="text-gray-600 mt-3 max-w-4xl">Klass mavzusiga tegishli yordamchi funksiya, lekin <code>self</code> ham, <code>cls</code> ham kerak emas.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6 items-center">
+          <div class="code-block !m-0 border-t-4 border-amber-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">User</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-dec">@staticmethod</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">is_valid_age</span>(age):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-n">7</span> &lt;= age &lt;= <span class="syntax-n">100</span><br><br>
+            print(<span class="syntax-cls">User</span>.is_valid_age(<span class="syntax-n">14</span>)) <span class="syntax-c"># True</span>
+          </div>
+          <div class="grid gap-4 text-left">
+            <div class="bg-white rounded-2xl p-5 border border-gray-200"><b>Oddiy method</b><p class="text-sm text-gray-500 mt-2"><code>self</code> — bitta obyekt bilan ishlaydi.</p></div>
+            <div class="bg-white rounded-2xl p-5 border border-gray-200"><b>Classmethod</b><p class="text-sm text-gray-500 mt-2"><code>cls</code> — klass bilan ishlaydi.</p></div>
+            <div class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-300"><b>Staticmethod</b><p class="text-sm text-gray-600 mt-2">Yordamchi mantiq; obyekt yoki klass holatiga bog‘liq emas.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. Composition -->
+      <section class="slide">
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark">Composition: “has-a” munosabati</h2>
+        <p class="text-gray-600 mt-3 max-w-4xl">Har bir bog‘lanish vorislik emas. Bir obyekt boshqa obyektni ichida saqlasa — composition.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6 items-center">
+          <div class="code-block !m-0 border-t-4 border-rose-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">Engine</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">start</span>(<span class="syntax-p">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">"Motor ishga tushdi"</span><br><br>
+            <span class="syntax-k">class</span> <span class="syntax-cls">Car</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, model):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.model = model<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.engine = <span class="syntax-cls">Engine</span>()
+          </div>
+          <div class="space-y-5 text-left">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5"><span class="pill bg-blue-100 text-blue-700">IS-A</span><p class="mt-3"><b>Student is a Person</b> → vorislik</p></div>
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-5"><span class="pill bg-rose-100 text-rose-700">HAS-A</span><p class="mt-3"><b>Car has an Engine</b> → composition</p></div>
+            <p class="text-gray-600">Composition klasslarni kichik, almashtiriladigan bo‘laklarga ajratishga yordam beradi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. Dunder -->
+      <section class="slide bg-slate-900 text-white">
+        <h2 class="text-3xl md:text-5xl font-black">Foydali dunder metodlar</h2>
+        <p class="text-gray-300 mt-3 max-w-4xl">Python obyektimizni o‘zining tayyor funksiyalari bilan ishlata olishi uchun maxsus metodlar.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl mt-6">
+          <div class="code-block !m-0 border-t-4 border-cyan-500">
+            <button onclick="copyCode(this)" class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            <span class="syntax-k">class</span> <span class="syntax-cls">Library</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__init__</span>(<span class="syntax-p">self</span>, name):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.name = name<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-p">self</span>.books = []<br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__str__</span>(<span class="syntax-p">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> <span class="syntax-s">f"{self.name} kutubxonasi"</span><br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">def</span> <span class="syntax-f">__len__</span>(<span class="syntax-p">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="syntax-k">return</span> len(<span class="syntax-p">self</span>.books)
+          </div>
+          <div class="space-y-4 text-left">
+            <div class="glass rounded-2xl p-5 font-code">print(library)<br><span class="text-cyan-300">PDP kutubxonasi</span></div>
+            <div class="glass rounded-2xl p-5 font-code">len(library)<br><span class="text-cyan-300">3</span></div>
+            <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-2xl p-5"><b>__str__</b> — obyektni o‘qiladigan matnga aylantiradi.<br><b>__len__</b> — <code>len()</code> bilan ishlashni beradi.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. Integrated practice -->
+      <section class="slide bg-slate-50">
+        <span class="pill bg-cyan-100 text-cyan-800"><i class="fas fa-laptop-code"></i> Mustaqil ish</span>
+        <h2 class="text-3xl md:text-5xl font-black text-pdp-dark mt-4">Smart Wallet loyihasi</h2>
+        <p class="text-gray-600 mt-3 max-w-4xl">Bitta kichik loyiha orqali yangi mavzularni birlashtiring.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full max-w-6xl mt-6 text-left">
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm"><span class="pill bg-blue-100 text-blue-700">1</span><p class="mt-3"><code>Wallet</code> klassi: owner va private <code>__balance</code>.</p></div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm"><span class="pill bg-green-100 text-green-700">2</span><p class="mt-3"><code>balance</code> read-only property bo‘lsin.</p></div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm"><span class="pill bg-purple-100 text-purple-700">3</span><p class="mt-3"><code>deposit()</code> va <code>withdraw()</code> tekshiruv bilan ishlasin.</p></div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm"><span class="pill bg-amber-100 text-amber-700">4</span><p class="mt-3"><code>@staticmethod is_valid_amount()</code> yarating.</p></div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm"><span class="pill bg-rose-100 text-rose-700">5</span><p class="mt-3">Class atributi orqali yaratilgan walletlar sonini saqlang.</p></div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm"><span class="pill bg-cyan-100 text-cyan-700">6</span><p class="mt-3"><code>__str__</code> orqali wallet haqida chiroyli ma’lumot qaytaring.</p></div>
+        </div>
+      </section>
+
+      <!-- 18. Final -->
+      <section class="slide bg-pdp-dark text-white">
+        <span class="pill bg-green-500/15 text-green-300 border border-green-400/30"><i class="fas fa-check-double"></i> Yakun</span>
+        <h2 class="text-4xl md:text-6xl font-black mt-5">Endi OOP zanjiri to‘liq</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-5xl mt-8">
+          <div class="glass rounded-2xl p-5"><i class="fas fa-cube text-cyan-300 text-3xl"></i><p class="font-bold mt-3">Class va obyekt</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-shield-halved text-green-300 text-3xl"></i><p class="font-bold mt-3">Encapsulation</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-sitemap text-blue-300 text-3xl"></i><p class="font-bold mt-3">Inheritance</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-shapes text-purple-300 text-3xl"></i><p class="font-bold mt-3">Polymorphism</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-eye-slash text-amber-300 text-3xl"></i><p class="font-bold mt-3">Abstraction</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-users-gear text-rose-300 text-3xl"></i><p class="font-bold mt-3">Class tools</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-cubes-stacked text-orange-300 text-3xl"></i><p class="font-bold mt-3">Composition</p></div>
+          <div class="glass rounded-2xl p-5"><i class="fas fa-code text-cyan-300 text-3xl"></i><p class="font-bold mt-3">Dunder methods</p></div>
+        </div>
+        <p class="text-gray-300 mt-8 max-w-3xl">Asosiy maqsad: faqat klass yozish emas, balki <b class="text-cyan-300">tushunarli, xavfsiz va qayta ishlatiladigan kod</b> yaratish.</p>
+        <button onclick="goToSlide(0)" class="mt-7 px-6 py-3 rounded-full bg-pdp-cyan text-slate-900 font-black shadow-lg hover:scale-105 transition-transform"><i class="fas fa-rotate-left mr-2"></i>Boshiga qaytish</button>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const wrapper = document.getElementById('slidesWrapper');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slide-counter');
+    const progressBar = document.getElementById('progressBar');
+    let currentSlide = 0;
+
+    function update() {
+      wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+      counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      slides[currentSlide].scrollTop = 0;
+    }
+    function nextSlide() { if (currentSlide < slides.length - 1) { currentSlide++; update(); } }
+    function prevSlide() { if (currentSlide > 0) { currentSlide--; update(); } }
+    function goToSlide(index) { currentSlide = Math.max(0, Math.min(index, slides.length - 1)); update(); }
+
+    async function copyCode(button) {
+      const block = button.parentElement.cloneNode(true);
+      block.querySelectorAll('button, .code-label').forEach(el => el.remove());
+      const text = block.innerHTML
+        .replace(/<br\s*[\/]?>/gi, '\n')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/<[^>]*>?/gm, '')
+        .replace(/&gt;/g, '>')
+        .replace(/&lt;/g, '<')
+        .replace(/&amp;/g, '&')
+        .trim();
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
+          const area = document.createElement('textarea');
+          area.value = text; area.style.position = 'fixed'; area.style.left = '-9999px';
+          document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
+        }
+        const old = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check"></i> Nusxalandi!';
+        button.style.background = '#16a34a';
+        setTimeout(() => { button.innerHTML = old; button.style.background = ''; }, 1600);
+      } catch (e) {
+        button.innerHTML = '<i class="fas fa-xmark"></i> Xatolik';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      if (e.key === 'Home') goToSlide(0);
+      if (e.key === 'End') goToSlide(slides.length - 1);
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const touchArea = document.getElementById('touchArea');
+    touchArea.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, {passive:true});
+    touchArea.addEventListener('touchend', e => {
+      const dx = touchStartX - e.changedTouches[0].screenX;
+      const dy = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) dx > 0 ? nextSlide() : prevSlide();
+    }, {passive:true});
+
+    update();
+  </script>
+</body>
+</html>
